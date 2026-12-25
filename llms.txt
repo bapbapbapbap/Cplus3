@@ -1,0 +1,14 @@
+# Cplus3
+
+> The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's own profile bar, proven by a log of every run's seed and moves replayed on the game's own code. Contains none of the game; you verify against your own copy.
+
+Read in this order; each file is short:
+
+- [SPEC.md](SPEC.md): the rules (v1.0-draft): what C+++ is, the score (runs in one attempt), what a run is, seeds, proof, the two tiers, what replay can't prove.
+- [boxes.txt](boxes.txt): the 525 boxes, one per line, `<part>:<game key>`; generated from the game's source, never edited by hand.
+- [SUBMIT.md](SUBMIT.md): how to write a log, get the game's source from your copy, verify, and open a pull request.
+- [LEADERBOARD.md](LEADERBOARD.md): the ranking; [entries/](entries/): one file (and later a log) per entry.
+- [verify](verify): the judge, a wrapper around balatro-headless's `tools/cplus3_verify.py` at a pinned tag.
+- The log format lives in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
+
+Status (2026-12-24): draft, private. Entry 001 (balatro-headless, fresh-003) is pending its untouched proof and a fairness audit that found problems (see the entry).

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# verify <game source folder> <attempt log> [--runs N] [--fast]
+# Replays a C+++ attempt log on your own copy of the game and prints the verdict as JSON (SPEC.md, section 4). A thin wrapper: it installs
+# balatro-headless at the pinned tag into .cache/ (once), builds its LuaJIT 2.0.5, and runs balatro-headless's tools/cplus3_verify.py.
+# Needs Linux or WSL2: python3 (3.12), python3-venv, git, curl and a C compiler.
+set -euo pipefail
+TAG="${CPLUS3_HARNESS_TAG:-PLACEHOLDER-TAG}"      # filled in when the cplus3-verify merge is tagged
+REPO="https://github.com/bapbapbapbap/balatro-headless"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+[ $# -ge 2 ] || { sed -n 2,5p "$0"; exit 2; }
+SRC="$(cd "$1" && pwd)"; LOG="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift 2
+case "$TAG" in PLACEHOLDER*) echo "verify: no balatro-headless tag is pinned yet (set CPLUS3_HARNESS_TAG to try one)" >&2; exit 2;; esac
+H="$HERE/.cache/balatro-headless-$TAG"
+if [ ! -d "$H/.git" ]; then
+  git clone -q --depth 1 --branch "$TAG" "$REPO" "$H"
+fi
+if [ ! -x "$H/.venv/bin/python" ]; then
+  python3 -m venv "$H/.venv"
+  "$H/.venv/bin/pip" -q install numpy cython setuptools
+fi
+if [ ! -d "$H/harness/vendor/lupa" ]; then
+  (. "$H/.venv/bin/activate" && bash "$H/harness/build_lupa_luajit.sh" >&2)
+fi
+exec "$H/.venv/bin/python" "$H/tools/cplus3_verify.py" --src "$SRC" --log "$LOG" "$@"
