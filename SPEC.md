@@ -1,8 +1,11 @@
-# C+++ benchmark specification, v1.0-draft
+# C+++ benchmark specification, v1.0
 
-Drafted 2026-12-24, revised 2026-12-25. The decisions of 2026-12-24 were made in chat (19:33 to 19:46). They are chud's, reviewed by Claude,
+**Frozen 2026-12-25.** These rules change only by a new version that states its reason. A fix to the judge's code is a new judge release
+([JUDGES.md](JUDGES.md)), not a new rule.
+
+Drafted 2026-12-24, revised and frozen 2026-12-25. The decisions of 2026-12-24 were made in chat (19:33 to 19:46). They are chud's, reviewed by Claude,
 unless marked "Claude's, reviewed by chud". Sections 3 to 5 were redesigned on 2026-12-25 around a judge that plays the attempt; that redesign is
-Claude's, from the prior-art search chud asked for, and chud merges it or not. The 525 boxes and the score are chud's and unchanged.
+Claude's, from the prior-art search chud asked for, reviewed by chud. The 525 boxes and the score are chud's.
 
 ## 1. The task
 
@@ -33,6 +36,7 @@ parts read 120 and 1,200). The bar is full exactly when all 525 boxes are ticked
 - **Resets.** An entrant may reset: start a new attempt from a fresh profile. Only the submitted attempt's runs count. Because of this, an
   attempt the entrant played is never ranked (section 5): the luckiest of many is not a score.
 - **Unfinished attempts** rank by the most boxes ticked, then by fewer runs.
+- **Ties** share a rank.
 - **Every box is stamped** with the run that ticked it, so every entry has a boxes-against-runs curve.
 - **Search at play time is allowed**, in copies dealt by the judge (section 4).
 - **Also reported, not scored.** Every entry reports:
@@ -46,7 +50,7 @@ parts read 120 and 1,200). The bar is full exactly when all 525 boxes are ticked
 
 ## 3. Seeds and the view
 
-**Decided 2026-12-25. Claude's, from the prior-art search chud asked for. chud merges it or not.**
+**Decided 2026-12-25. Claude's, from the prior-art search chud asked for, reviewed by chud.**
 
 - **Seeds are random, as a human player gets them.** The game holds the seed and the agent sees only what a player sees ("rule B"; Claude's,
   reviewed by chud).
@@ -83,12 +87,26 @@ parts read 120 and 1,200). The bar is full exactly when all 525 boxes are ticked
   [`docs/cplus3-log.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md). The moves are plain game moves (play
   these hand positions, buy shop slot 2), not harness indices.
 - **[`verify`](verify)** replays a log on the reviewer's own untouched copy of the game, from a fresh profile, and reads the game's own bar.
-  `verify` and the judge are balatro-headless, pinned to a tagged release and its commit. Cplus3 calls them and never copies the harness
-  (Claude's, reviewed by chud).
+  `verify` and the judge are balatro-headless. Cplus3 calls them and never copies the harness (Claude's, reviewed by chud).
+- **Judge releases.** The releases accepted are listed in [JUDGES.md](JUDGES.md), each a balatro-headless tag and its commit. A judged log
+  names its judge's commit in its header (`judge.commit`); `verify` replays it with that release and refuses a commit that isn't listed. A log
+  with no judge (the logged table) is replayed with the newest listed release. Ranked reruns use the newest listed release.
+
+### When an attempt ends
+
+- **An attempt ends** when all 525 boxes are ticked, when the agent stops, or when it reaches its run limit. The run limit is set before the
+  start and written in the header (`judge.runs_limit`). In a rerun it is the limit the entrant states with the agent ("none" if none), not one
+  the rerunner picks.
+- **A crash or power-off doesn't end it**, the judge's or the agent's. The judge is started again with the same line and goes on from its
+  files: the run it stopped in counts, with the moves its journal holds, and the header counts the restarts.
+- **The agent's own illegal move**, or a message the protocol doesn't allow, ends the attempt unfinished. It is scored on the boxes it reached.
+- **A fault in the judge voids the attempt.** A fault is the judge breaking this SPEC, for example a search copy that shows what a player
+  doesn't see or hides what a player does, shown by a check that reproduces it. The void attempt is recorded with its fault, the fault is
+  written beside its release in [JUDGES.md](JUDGES.md), and the attempt is played again from a fresh profile on a release that fixes it.
 
 ## 5. Three tables
 
-**Decided 2026-12-25. Claude's, from the prior-art search chud asked for. chud merges it or not.**
+**Decided 2026-12-25. Claude's, from the prior-art search chud asked for, reviewed by chud.**
 
 The judge proves the run count, the seeds and the view **only when someone other than the entrant runs it.** An entrant running it on their own
 machine could edit it, or play many attempts and submit the luckiest. The NetHack Challenge and MineRL ran the entrants' agents themselves for
@@ -96,8 +114,8 @@ this reason.
 
 | Table | Who plays the attempt | What it proves | Ranked |
 |---|---|---|---|
-| **Ranked (rerun)** | Someone other than the agent's author (the maintainer or anyone) runs one attempt of the public agent (code, weights, one start command) through the pinned judge, from a fresh profile, and posts the log. | Legal moves and a full bar (`verify`). Also the run count, the seeds and that the agent saw only the view (the judge, run by someone without a stake in the score). | yes |
-| **Self-judged** | The entrant runs the pinned judge. | Legal moves and a full bar. The judge catches an honest entrant's accidental leaks by construction (the fairness audit of entry 001 found three such leaks). It can't show the attempt wasn't edited or picked from many, so the entry states the attempts the entrant played in all ("not recorded" if unknown). | no, listed |
+| **Ranked (rerun)** | Someone other than the agent's author (the maintainer or anyone) runs one attempt of the public agent (code, weights, one start command, its run limit) through the newest listed judge release, from a fresh profile, and posts the log. | Legal moves and a full bar (`verify`). Also the run count, the seeds and that the agent saw only the view (the judge, run by someone without a stake in the score). | yes |
+| **Self-judged** | The entrant runs a listed judge release. | Legal moves and a full bar. The judge catches an honest entrant's accidental leaks by construction (the fairness audit of entry 001 found three such leaks). It can't show the attempt wasn't edited or picked from many, so the entry states the attempts the entrant played in all ("not recorded" if unknown). | no, listed |
 | **Logged** | The entrant plays any way they like, for example a language model on the real game through BalatroBot, and writes the log. | Legal moves and a full bar only. Not the run count, the seeds or the view. | no, listed |
 
 Speedrunning splits Random Seed from Set Seed, and TAS from real time, for the same reason. **Nobody is forced onto the harness to enter**, only to

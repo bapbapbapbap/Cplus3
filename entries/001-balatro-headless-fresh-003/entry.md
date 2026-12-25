@@ -3,7 +3,7 @@
 **Table: logged, pre-audit (moved 2026-12-25).** fresh-003 was played by balatro-headless's own save script, before the judge existed
 (SPEC section 4). Its seeds came from the save's name and its play had the leaks the fairness audit found below. So it is listed as a logged
 attempt, the entrant's own log, and labeled pre-audit. It can't move to another table: an attempt is self-judged or ranked only when the judge
-played it. The same bot through the judge is [entry 002](../002-balatro-headless-judged-001/entry.md).
+played it. The same bot through the judge is [entry 002](../002-balatro-headless-judged-004/entry.md).
 
 What remains for it as a logged entry:
 

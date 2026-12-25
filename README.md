@@ -7,7 +7,8 @@ seeds, and the solver sees only what a player sees. The judge's log replays on t
 **No entry is ranked yet.** Ranked means someone other than the solver's author ran it through the judge, and nobody has (2026-12-25). The
 other entries are listed below the ranked table.
 
-- The rules: [SPEC.md](SPEC.md) (v1.0-draft).
+- The rules: [SPEC.md](SPEC.md) (v1.0, frozen 2026-12-25).
+- The judge releases accepted: [JUDGES.md](JUDGES.md).
 - The 525 boxes: [boxes.txt](boxes.txt), generated from the game's source.
 - How to submit: [SUBMIT.md](SUBMIT.md).
 - The leaderboard: [LEADERBOARD.md](LEADERBOARD.md), in three tables.
@@ -40,7 +41,7 @@ The score is the number of runs to 525. There are three tables (SPEC section 5):
 
 | Table | Who runs the attempt | Ranked |
 |---|---|---|
-| **Ranked** | Someone other than the solver's author runs the public solver through the pinned judge. | yes |
+| **Ranked** | Someone other than the solver's author runs the public solver through the newest listed judge release. | yes |
 | **Self-judged** | The entrant runs the judge. | no: an entrant can play many attempts and submit the luckiest |
 | **Logged** | The entrant plays any way they like and submits the log, for example a language model on the real game. | no: `verify` proves the moves were legal and the bar is full, not the run count, the seeds or what the solver saw |
 
@@ -51,8 +52,9 @@ You need your own Balatro 1.0.1o-FULL (Windows, Steam) and Linux or WSL2 with Py
 1. **Get the game's source from your copy.** `Balatro.exe` is the LÖVE runtime with the game's zip appended. Unzip everything but `resources/`
    into a folder. balatro-headless's `tools/bundle_balatro.ps1` does this on Windows and reads only. The folder holds `main.lua`, `game.lua`,
    `functions/`, `engine/`, `localization/`, `version.jkr` and the rest. Keep it on your machine. Never upload it or commit it.
-2. **Run** `./verify <that folder> <attempt log>`. The first time, it installs balatro-headless at the pinned tag into `.cache/` and builds its
-   LuaJIT 2.0.5. It then checks your folder's build hash against the log's header and replays the log.
+2. **Run** `./verify <that folder> <attempt log>`. It reads the judge release from the log's header ([JUDGES.md](JUDGES.md); the newest for a
+   log with no judge), installs balatro-headless at that commit into `.cache/` the first time, and builds its LuaJIT 2.0.5. It then checks your
+   folder's build hash against the log's header and replays the log.
 
 On one core, the untouched game replays about **50 moves a second**. That was measured on 2026-12-25: 20 runs, 4,580 moves, 91 s, by
 balatro-headless's `tests/cplus3_judge_check.py` J4. Runs vary in length, so moves are the unit. Entry 001's 7,365 runs (796,243 moves) take about
