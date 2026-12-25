@@ -7,8 +7,8 @@ played it. The same bot through the judge is [entry 002](../002-balatro-headless
 
 What remains for it as a logged entry:
 
-- **The untouched proof passes.** The whole log must replay with the game's code untouched, with 0 mismatches and a full bar. That replay is
-  running, started 2026-12-24.
+- **The untouched proof passes.** The whole log must replay with the game's code untouched, with 0 mismatches and a full bar. The untouched
+  replay started 2026-12-24 was lost when the WSL VM powered off on 2026-12-25 (09:11 and 09:18), to be rerun.
 - **The fairness audit**, for the record. The audit (balatro-headless, `docs/hypotheses-cplusplus.md`, Results 2026-12-24) found three
   problems that fresh-003's play has. balatro-headless fixed them afterwards (the player view, 2026-12-24), so they don't affect entry 002:
   - **A1.** add7's play rows read face-down hand cards.
@@ -42,5 +42,6 @@ SHA-256 `79b3407a04fec16fc0f790a3af71067e3f714e3d96702ccb82aea950faeed527`. It i
 
 **Pending:**
 
-- The whole log through `verify`. The untouched replay of the run list started 2026-12-24 is the same replay; cite its result when it ends.
+- The whole log through `verify`. The untouched replay of the run list started 2026-12-24 was lost when the WSL VM powered off on
+  2026-12-25 (09:11 and 09:18), to be rerun.
 - Nothing else: a logged entry is listed whatever the audit found, and labeled.
