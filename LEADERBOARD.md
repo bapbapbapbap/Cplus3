@@ -1,10 +1,29 @@
 # Leaderboard: C+++ on Balatro 1.0.1o-FULL
 
 **Ranking:** fewest runs to all 525 boxes in one attempt from a fresh profile ([SPEC.md](SPEC.md)). Unfinished attempts rank below every
-finished one, by most boxes, then by fewer runs.
+finished one, by most boxes, then by fewer runs. Three tables (SPEC section 5). Only the first is ranked.
 
-| # | Entry | Tier | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
-|---|---|---|---|---|---|---|---|---|
-| 1 | [balatro-headless, add7 (fresh-003)](entries/001-balatro-headless-fresh-003.md) | replayed | 7,365 | 525 | not recorded | 2.92 | Intel Core Ultra 9 285H (16 threads); 9 attempts | **pending: untouched proof and fairness audit** |
+## Ranked: rerun attempts
 
-A pending entry isn't ranked. It is listed so its numbers can be checked.
+An attempt of a public agent, run through the pinned judge by someone other than its author.
+
+| # | Entry | Ran it | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine |
+|---|---|---|---|---|---|---|---|
+
+**None yet (2026-12-25).** No agent has been rerun by someone other than its author.
+
+## Self-judged attempts (listed, not ranked)
+
+The entrant ran the pinned judge. The judge saw the seeds and the view, but the entrant could have played many attempts and submitted one.
+
+| Entry | Runs to 525 | Boxes | Attempts played | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
+|---|---|---|---|---|---|---|---|
+| [002: balatro-headless, add7 (judged-001)](entries/002-balatro-headless-judged-001/entry.md) | | | 1 | | | | **not played yet** |
+
+## Logged attempts (listed, not ranked)
+
+The entrant's own log. `verify` proves the moves were legal and the bar is full, not the run count, the seeds or the view.
+
+| Entry | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
+|---|---|---|---|---|---|---|
+| [001: balatro-headless, add7 (fresh-003)](entries/001-balatro-headless-fresh-003/entry.md) | 7,365 | 525 | not recorded | 2.92 | Intel Core Ultra 9 285H (16 threads); 9 attempts | **pre-audit**: played before the judge and before the fairness fixes; pending its untouched proof |

@@ -1,7 +1,8 @@
 # C+++ benchmark specification, v1.0-draft
 
-Drafted 2026-12-24. The decisions below were made in chat on 2026-12-24 (19:33 to 19:46). They are chud's, reviewed by Claude, unless marked
-"Claude's, reviewed by chud". The open question at the end hasn't been decided.
+Drafted 2026-12-24, revised 2026-12-25. The decisions of 2026-12-24 were made in chat (19:33 to 19:46). They are chud's, reviewed by Claude,
+unless marked "Claude's, reviewed by chud". Sections 3 to 5 were redesigned on 2026-12-25 around a judge that plays the attempt; that redesign is
+Claude's, from the prior-art search chud asked for, and chud merges it or not. The 525 boxes and the score are chud's and unchanged.
 
 ## 1. The task
 
@@ -29,62 +30,92 @@ parts read 120 and 1,200). The bar is full exactly when all 525 boxes are ticked
   several saves was considered and rejected.
 - **What counts as a run.** A run is every run started on the profile, however it ends: won, lost, abandoned or cut short. A run that continues
   (save and continue, Endless Mode) stays the same run. Copies a solver plays inside its own search are not runs.
-- **Resets.** An entrant may reset: start a new attempt from a fresh profile. Only the submitted attempt's runs count.
+- **Resets.** An entrant may reset: start a new attempt from a fresh profile. Only the submitted attempt's runs count. Because of this, an
+  attempt the entrant played is never ranked (section 5): the luckiest of many is not a score.
 - **Unfinished attempts** rank by the most boxes ticked, then by fewer runs.
 - **Every box is stamped** with the run that ticked it, so every entry has a boxes-against-runs curve.
-- **Search at play time is allowed.**
+- **Search at play time is allowed**, in copies dealt by the judge (section 4).
 - **Also reported, not scored.** Every entry reports:
   - its total sim steps, search copies included;
   - its wall hours;
   - the hardware it ran on;
-  - how many attempts shared the machine.
+  - how many attempts shared the machine;
+  - for a self-judged attempt, how many attempts the entrant played in all.
 
-  A field that wasn't recorded is written "not recorded" and never estimated.
+  The judge fills in the first four. A field that wasn't recorded is written "not recorded" and never estimated.
 
-## 3. Seeds
+## 3. Seeds and the view
 
-- **Seeds are random, as a human player gets them.** The game holds the seed. The agent sees only what a player sees ("rule B"; Claude's,
+**Decided 2026-12-25. Claude's, from the prior-art search chud asked for. chud merges it or not.**
+
+- **Seeds are random, as a human player gets them.** The game holds the seed and the agent sees only what a player sees ("rule B"; Claude's,
   reviewed by chud).
-- **Runs are unseeded, as a human plays them.** The game draws each seed itself, and the log records it after the run.
-- There is no other seed rule. The real game counts a seeded run toward nothing (no unlocks, no collection, no stakes). Any rule that set the
-  seeds would force entrants onto a modified game or onto this harness.
+- **The judge draws every seed from its own entropy** (`os.urandom`), with the alphabet, length and odds of the game's `random_string`. The real
+  game builds an unseeded seed from the cursor's position and hover time at the click, which a bot driving the cursor could steer, so the
+  judge's entropy takes the cursor's place.
+- **At Gold Stake** the judge redraws exactly as the game's `generate_starting_seed` does, with the game's own test.
+- **The profile counts the judge's runs as unseeded runs.** The judge hands the game its seed where the game would draw one; a seed typed into
+  the real game makes the run count toward nothing (no unlocks, no collection, no stakes).
+- **The seed is never sent to the agent.** Each run's log line, with its seed, is written only after the run ends, at a path the agent isn't
+  given. The log records every seed, so anyone can check that each one passes the game's own test.
+- **The seed in the pause menu is not part of the view.** Read literally, rule B would let an agent read it there, and with the game's code the
+  seed gives away the run's whole future. So the agent never reads the seed. (This closes the open question of the draft of 2026-12-24.)
+- **What the agent sees** is the player view of balatro-headless (`harness/view.lua`):
+  - the screen, with face-down cards and jokers carrying no identity;
+  - the deck screen's remaining cards as one set;
+  - the run's memory of what was shown face up;
+  - the legal moves as plain moves;
+  - between runs, the profile as the collection and stake screens show it.
 
-## 4. Proof
+## 4. The judge, and proof
 
-- **The proof is the attempt's log:** every run's seed and every game move, in order, in the format of balatro-headless
-  [`docs/cplus3-log.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md). The moves are plain game moves (play these
-  hand positions, buy shop slot 2), not harness indices. A solver built on another simulator, or a language model playing the real game, can
-  write one.
-- **[`verify`](verify)** replays the log on the entrant's own untouched copy of the game, from a fresh profile, and then reads the game's own bar.
-  The judge inside `verify` is balatro-headless, pinned to a tagged release. Cplus3 calls its replayer and never copies the harness (Claude's,
-  reviewed by chud).
-- Nobody submits through chud or through the harness. The harness is only the judge inside `verify`.
+- **The judge owns the game.** It starts a fresh profile, draws every seed, counts every run and every sim step (search copies included), times
+  the wall hours and writes the attempt's log, header included.
+- **The agent is another process, sandboxed.** Its only channel to the judge is JSON lines on stdin and stdout: no network, and no read access
+  to the judge's files, the profile, the log or the judge's process. The judge is balatro-headless's
+  [`tools/cplus3_judge.py`](https://github.com/bapbapbapbap/balatro-headless/blob/main/tools/cplus3_judge.py). The protocol, the sandbox and
+  what the sandbox leaves open are in
+  [`docs/cplus3-judge.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md), so an agent in any language can
+  speak it.
+- **Search copies come from the judge**, dealt from the player view: everything the view lacks is dealt fresh. The agent never holds the game,
+  so it can't peek in a copy. This is how the Hearthstone AI competition does it: the visible state plus a forward model.
+- **The log** holds every run's seed and every game move, in order, in the format of balatro-headless
+  [`docs/cplus3-log.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md). The moves are plain game moves (play
+  these hand positions, buy shop slot 2), not harness indices.
+- **[`verify`](verify)** replays a log on the reviewer's own untouched copy of the game, from a fresh profile, and reads the game's own bar.
+  `verify` and the judge are balatro-headless, pinned to a tagged release and its commit. Cplus3 calls them and never copies the harness
+  (Claude's, reviewed by chud).
 
-## 5. Two tiers
+## 5. Three tables
 
-- **Replayed.** The entrant runs `verify` on their own copy of the game and submits the log by pull request. No contact with the maintainer and no
-  ports are needed.
-- **Rerun.** The solver's code and weights are open. Anyone, not only the maintainer, reruns the solver on fresh seeds and posts a log that
-  verifies. The rerun interface is the next piece of work. Before inventing an interface it will look at the existing HTTP API of BalatroBot
-  ([coder/balatrobot](https://github.com/coder/balatrobot)), starting with whether that API exposes the seed.
+**Decided 2026-12-25. Claude's, from the prior-art search chud asked for. chud merges it or not.**
+
+The judge proves the run count, the seeds and the view **only when someone other than the entrant runs it.** An entrant running it on their own
+machine could edit it, or play many attempts and submit the luckiest. The NetHack Challenge and MineRL ran the entrants' agents themselves for
+this reason.
+
+| Table | Who plays the attempt | What it proves | Ranked |
+|---|---|---|---|
+| **Ranked (rerun)** | Someone other than the agent's author (the maintainer or anyone) runs one attempt of the public agent (code, weights, one start command) through the pinned judge, from a fresh profile, and posts the log. | Legal moves and a full bar (`verify`). Also the run count, the seeds and that the agent saw only the view (the judge, run by someone without a stake in the score). | yes |
+| **Self-judged** | The entrant runs the pinned judge. | Legal moves and a full bar. The judge catches an honest entrant's accidental leaks by construction (the fairness audit of entry 001 found three such leaks). It can't show the attempt wasn't edited or picked from many, so the entry states the attempts the entrant played in all ("not recorded" if unknown). | no, listed |
+| **Logged** | The entrant plays any way they like, for example a language model on the real game through BalatroBot, and writes the log. | Legal moves and a full bar only. Not the run count, the seeds or the view. | no, listed |
+
+Speedrunning splits Random Seed from Set Seed, and TAS from real time, for the same reason. **Nobody is forced onto the harness to enter**, only to
+be ranked.
 
 ### What replay can't prove (Claude's, reviewed by chud)
 
 Replay proves two things: every move was legal, and the bar is at 100%. It can't prove the following.
 
-- **That the solver didn't peek.** Replay can't show that the solver saw only what a player sees.
+- **That the solver didn't peek.** Replay can't show that the solver saw only what a player sees. An open-loop plan found with the seed still
+  replays (Machado et al., JAIR 2018, sec. 5).
 - **That the log is complete.** A log with a losing run deleted still replays. So does a log where each run was played on several seeds and only
   the best one was kept. balatro-headless's check documents this: a log with a run taken out of the middle passes.
+- **That the seeds weren't chosen.** Chosen seeds replay like any others.
 
-**So the run count is verified only in the rerun tier.** There, someone other than the entrant runs the agent, as the NetHack Challenge and MineRL
-did with their entrants' agents.
+**So the run count, the seeds and the view are verified only in the ranked table**, where the judge plays and someone other than the entrant
+runs it.
 
 ## 6. Rules for both repositories
 
 There are no game files in either repository. The code is MIT licensed. Nothing public contains usernames, host names or local paths.
-
-## Open question (Claude's, for chud)
-
-The game's pause menu shows the run's seed in every run (`functions/UI_definitions.lua`, the options screen). Read literally, rule B ("what a player
-sees") would let an agent read the seed. With the game's code, the seed gives away the run's whole future. Claude recommends that v1.0 say
-plainly: **the agent never reads the seed.**
