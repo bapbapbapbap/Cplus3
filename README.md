@@ -9,6 +9,8 @@ seeds, and the solver sees only what a player sees. The judge's log replays on t
 **No entry is ranked yet.** Ranked means someone other than the solver's author ran it through the judge, and nobody has (2026-12-25). The
 other entries are listed below the ranked table.
 
+**Start here: [TUTORIAL.md](TUTORIAL.md).** Run an example agent through the judge and verify its log, step by step.
+
 - The rules: [SPEC.md](SPEC.md) (v1.0, frozen 2026-12-25).
 - The judge releases accepted: [JUDGES.md](JUDGES.md).
 - The 525 boxes: [boxes.txt](boxes.txt), generated from the game's source.

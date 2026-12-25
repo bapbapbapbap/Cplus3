@@ -13,6 +13,7 @@ There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranke
 1. **Make the agent public:** its code, its weights and one start command that speaks the judge's protocol (balatro-headless
    [`docs/cplus3-judge.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md)). It runs sandboxed: no network,
    stdin and stdout only. State its run limit, or "none" (SPEC section 4, "When an attempt ends"); the rerunner uses yours.
+   - New to the protocol? [TUTORIAL.md](TUTORIAL.md) runs a minimal agent ([examples/](examples/)) through the judge, step by step.
    - Budget any search in sim steps, not seconds: the score is in runs, and an agent that searches by the clock plays worse on a slower machine.
      If it needs particular hardware, say so.
 2. **Ask for a rerun:** open an issue with the agent's link, start command and run limit. The maintainer, or anyone else, runs one attempt from a fresh

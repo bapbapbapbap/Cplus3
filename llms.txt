@@ -7,6 +7,7 @@ Read in this order; each file is short:
 - [SPEC.md](SPEC.md): the rules (v1.0, frozen 2026-12-25): what C+++ is, the score (runs in one attempt), what a run is, seeds, the judge, when an attempt ends, the three tables (ranked reruns, self-judged, logged), what each proves.
 - [JUDGES.md](JUDGES.md) and [judges.txt](judges.txt): the judge releases accepted, with each one's known faults.
 - [boxes.txt](boxes.txt): the 525 boxes, one per line, `<part>:<game key>`; generated from the game's source, never edited by hand.
+- [TUTORIAL.md](TUTORIAL.md) and [examples/](examples/): start here to enter. A random agent (`random_agent.py`) and a one-move search agent (`search_agent.py`), Python standard library only, run through the judge and verified step by step; the protocol by a real transcript; what an agent sees and may do.
 - [SUBMIT.md](SUBMIT.md): the three ways to enter (rerun, self-judged, logged), getting the game's source from your copy, the build hash, verifying, the pull request.
 - [LEADERBOARD.md](LEADERBOARD.md): the three tables; [entries/](entries/): one folder per entry (`entry.md`, the log, `verify.json`).
 - [verify](verify): replays a log, a wrapper around balatro-headless's `tools/cplus3_verify.py` at the judge release the log's header names.
