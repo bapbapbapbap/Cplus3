@@ -1,5 +1,7 @@
 # Cplus3: the C+++ benchmark for Balatro
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642114.svg)](https://doi.org/10.5281/zenodo.25642114)
+
 **How few runs does a solver need to take a fresh Balatro save to 100%?** Here 100% means C+++: all 525 boxes of the game's own profile bar (the
 collection, every deck at Gold Stake, a Gold sticker on every joker, every challenge). A judge plays the attempt: it owns the game and deals the
 seeds, and the solver sees only what a player sees. The judge's log replays on the game's own code.
@@ -103,4 +105,5 @@ Start with [`llms.txt`](llms.txt). The repository is laid out for a language mod
 
 ## Credits
 
-Made by chud ([bapbapbapbap](https://github.com/bapbapbapbap)) with Claude (Anthropic), which wrote the text and the code. MIT license.
+Made by Jacob Hadjiyanis ([bapbapbapbap](https://github.com/bapbapbapbap), ORCID [0009-0003-3482-9888](https://orcid.org/0009-0003-3482-9888)) with Claude (Anthropic), which wrote the text and the code. MIT license.
+Cite all versions: [doi:10.5281/zenodo.25642114](https://doi.org/10.5281/zenodo.25642114). The rules as frozen at v1.0: [doi:10.5281/zenodo.25642115](https://doi.org/10.5281/zenodo.25642115) (release v1.0.1).

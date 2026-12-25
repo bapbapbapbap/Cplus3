@@ -7,6 +7,14 @@ authors:
     given-names: Jacob
     orcid: "https://orcid.org/0009-0003-3482-9888"
 license: MIT
+doi: 10.5281/zenodo.25642114
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25642114
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.25642115
+    description: "v1.0.1: the rules as frozen at SPEC v1.0"
 repository-code: "https://github.com/bapbapbapbap/Cplus3"
 keywords:
   - Balatro
