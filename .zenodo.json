@@ -1,0 +1,16 @@
+{
+  "title": "C+++: a benchmark for taking a fresh Balatro profile to 100%",
+  "upload_type": "software",
+  "description": "<p>The C+++ benchmark for Balatro 1.0.1o-FULL. C+++ is all 525 boxes of the game's own profile bar (the collection, Gold Stake on every deck, a Gold sticker on every joker, every challenge) from a fresh profile. The score is the number of runs in one attempt. A judge owns the game and deals the seeds, the solver sees only what a player sees, and the judge's log replays on the game's own code. The rules (SPEC.md) are frozen at v1.0 and change only by a new version that states its reason; the judge releases accepted are listed in JUDGES.md.</p><p>Contains none of the game: entries are verified against the reviewer's own copy. The judge, the verifier and the reference agent are in balatro-headless.</p><p>Made by Jacob Hadjiyanis with Claude (Anthropic), which wrote the text and the code.</p>",
+  "creators": [
+    {"name": "Hadjiyanis, Jacob", "orcid": "0009-0003-3482-9888"}
+  ],
+  "contributors": [
+    {"name": "Claude (Anthropic)", "type": "Other"}
+  ],
+  "license": "MIT",
+  "keywords": ["Balatro", "benchmark", "game AI", "reinforcement learning", "completionist", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/bapbapbapbap/balatro-headless", "relation": "isSupplementedBy", "resource_type": "software"}
+  ]
+}
