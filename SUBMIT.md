@@ -4,28 +4,31 @@ There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranke
 
 | | Who plays the attempt | You submit |
 |---|---|---|
-| **Rerun** (ranked) | Someone other than the agent's author, through the pinned judge | the agent: code, weights, one start command. The rerunner submits the attempt. |
-| **Self-judged** (listed) | You, through the pinned judge | the judge's log, and how many attempts you played in all |
+| **Rerun** (ranked) | Someone other than the agent's author, through the newest listed judge release | the agent: code, weights, one start command, its run limit. The rerunner submits the attempt. |
+| **Self-judged** (listed) | You, through a listed judge release | the judge's log, and how many attempts you played in all |
 | **Logged** (listed) | You, any way you like | your own log |
 
 ## Rerun (ranked)
 
 1. **Make the agent public:** its code, its weights and one start command that speaks the judge's protocol (balatro-headless
    [`docs/cplus3-judge.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md)). It runs sandboxed: no network,
-   stdin and stdout only.
-2. **Ask for a rerun:** open an issue with the agent's link and start command. The maintainer, or anyone else, runs one attempt from a fresh
+   stdin and stdout only. State its run limit, or "none" (SPEC section 4, "When an attempt ends"); the rerunner uses yours.
+   - Budget any search in sim steps, not seconds: the score is in runs, and an agent that searches by the clock plays worse on a slower machine.
+     If it needs particular hardware, say so.
+2. **Ask for a rerun:** open an issue with the agent's link, start command and run limit. The maintainer, or anyone else, runs one attempt from a fresh
    profile:
 
-       python3 tools/cplus3_judge.py --src <game source> --fast --attempt <name> --agent "<start command>"
+       python3 tools/cplus3_judge.py --src <game source> --fast --attempt <name> --agent "<start command>" [--runs <the entrant's limit>]
 
-   This runs in balatro-headless at the release [`verify`](verify) pins.
+   This runs in balatro-headless at the newest release in [JUDGES.md](JUDGES.md). If the judge or the agent crashes, start the same line again:
+   the attempt goes on.
 3. **The rerunner submits the entry** as below, tier "rerun", with their own name as the one who ran it. The attempt they ran is the score. They
    don't pick it from several.
 
 ## Self-judged and logged
 
 1. **Play one attempt from a fresh profile on Balatro 1.0.1o-FULL.**
-   - Self-judged: through the pinned judge, as above, on your own machine. The judge writes the log. State how many attempts you played in
+   - Self-judged: through a listed judge release, as above, on your own machine. The judge writes the log. State how many attempts you played in
      all, this one included ("not recorded" if you don't know). You may reset; a reset is another attempt.
    - Logged: any way you like (a language model on the real game, your own simulator). Write the log in the format of balatro-headless
      [`docs/cplus3-log.md`](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md):

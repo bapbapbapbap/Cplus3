@@ -5,7 +5,7 @@ finished one, by most boxes, then by fewer runs. Three tables (SPEC section 5). 
 
 ## Ranked: rerun attempts
 
-An attempt of a public agent, run through the pinned judge by someone other than its author.
+An attempt of a public agent, run through the newest listed judge release by someone other than its author.
 
 | # | Entry | Ran it | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine |
 |---|---|---|---|---|---|---|---|
@@ -14,11 +14,11 @@ An attempt of a public agent, run through the pinned judge by someone other than
 
 ## Self-judged attempts (listed, not ranked)
 
-The entrant ran the pinned judge. The judge saw the seeds and the view, but the entrant could have played many attempts and submitted one.
+The entrant ran a listed judge release. The judge saw the seeds and the view, but the entrant could have played many attempts and submitted one.
 
 | Entry | Runs to 525 | Boxes | Attempts played | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
 |---|---|---|---|---|---|---|---|
-| [002: balatro-headless, add7 (judged-001)](entries/002-balatro-headless-judged-001/entry.md) | | | 1 | | | | **not played yet** |
+| [002: balatro-headless, add7 (judged-004)](entries/002-balatro-headless-judged-004/entry.md) | | | 4 | | | | **playing** |
 
 ## Logged attempts (listed, not ranked)
 

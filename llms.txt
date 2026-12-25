@@ -4,12 +4,13 @@
 
 Read in this order; each file is short:
 
-- [SPEC.md](SPEC.md): the rules (v1.0-draft): what C+++ is, the score (runs in one attempt), what a run is, seeds, the judge, the three tables (ranked reruns, self-judged, logged), what each proves.
+- [SPEC.md](SPEC.md): the rules (v1.0, frozen 2026-12-25): what C+++ is, the score (runs in one attempt), what a run is, seeds, the judge, when an attempt ends, the three tables (ranked reruns, self-judged, logged), what each proves.
+- [JUDGES.md](JUDGES.md) and [judges.txt](judges.txt): the judge releases accepted, with each one's known faults.
 - [boxes.txt](boxes.txt): the 525 boxes, one per line, `<part>:<game key>`; generated from the game's source, never edited by hand.
 - [SUBMIT.md](SUBMIT.md): the three ways to enter (rerun, self-judged, logged), getting the game's source from your copy, the build hash, verifying, the pull request.
 - [LEADERBOARD.md](LEADERBOARD.md): the three tables; [entries/](entries/): one folder per entry (`entry.md`, the log, `verify.json`).
-- [verify](verify): replays a log, a wrapper around balatro-headless's `tools/cplus3_verify.py` pinned to a tag and its commit.
+- [verify](verify): replays a log, a wrapper around balatro-headless's `tools/cplus3_verify.py` at the judge release the log's header names.
 - The judge, its agent protocol and its sandbox live in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md
 - The log format: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
 
-Status (2026-12-25): draft, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-001, the same bot through the judge) is self-judged and not played yet.
+Status (2026-12-25): v1.0, frozen, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-004, the same bot through the judge) is self-judged and playing.

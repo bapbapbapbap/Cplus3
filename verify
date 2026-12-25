@@ -1,24 +1,36 @@
 #!/usr/bin/env bash
-# verify <game source folder> <attempt log> [--runs N] [--fast]
+# verify <game source folder> <attempt log, .jsonl or .jsonl.gz> [--runs N] [--fast]
 # Replays a C+++ attempt log on your own copy of the game and prints the verdict as JSON (SPEC.md, section 4). A thin wrapper: it installs
-# balatro-headless at the pinned tag and commit into .cache/ (once), builds its LuaJIT 2.0.5, and runs balatro-headless's tools/cplus3_verify.py.
+# balatro-headless at the judge release the log names (judges.txt) into .cache/ (once per release), builds its LuaJIT 2.0.5, and runs balatro-headless's tools/cplus3_verify.py.
 # Needs Linux or WSL2: python3 (3.12), python3-venv, git, curl and a C compiler.
 set -euo pipefail
-TAG="cplus3-judge-v1"           # the balatro-headless release holding the judge (filled in when cplus3-judge is merged and tagged)
-SHA="ee940cc10aaa33648a25636091c34b6b4ee2d299"           # the commit that tag names; the clone must be at exactly this commit
 PIP=(numpy==2.5.4 cython==3.3.1 setuptools==84.2.1)     # the versions the judge's checks ran with (2026-12-25)
 REPO="https://github.com/bapbapbapbap/balatro-headless"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-[ $# -ge 2 ] || { sed -n 2,5p "$0"; exit 2; }
+[ $# -ge 2 ] || { sed -n 2,6p "$0"; exit 2; }
 SRC="$(cd "$1" && pwd)"; LOG="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift 2
-case "$TAG$SHA" in *PLACEHOLDER*) echo "verify: no balatro-headless release is pinned yet" >&2; exit 2;; esac
+# A gzipped log (as entries store it) is unpacked to a temporary file first.
+if [ "${LOG%.gz}" != "$LOG" ]; then
+  TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT; gzip -dc "$LOG" > "$TMP"; LOG="$TMP"
+fi
+# The judge release: the commit in the log's header (judge.commit) must be listed in judges.txt; a log with no judge uses the newest listed.
+JUDGE="$(python3 -c 'import json,sys; h=json.loads(open(sys.argv[1]).readline()); print((h.get("judge") or {}).get("commit") or "") if h.get("judged") else print("")' "$LOG")"
+LIST="$(grep -v '^#' "$HERE/judges.txt" | grep -v '^[[:space:]]*$')"
+if [ -n "$JUDGE" ]; then
+  LINE="$(printf '%s\n' "$LIST" | awk -v c="$JUDGE" '$2 == c')"
+  [ -n "$LINE" ] || { echo "verify: the log's judge commit $JUDGE is not a listed release (judges.txt)" >&2; exit 3; }
+else
+  LINE="$(printf '%s\n' "$LIST" | tail -n 1)"
+fi
+TAG="$(echo "$LINE" | awk '{print $1}')"; SHA="$(echo "$LINE" | awk '{print $2}')"
+echo "verify: judge release $TAG ($SHA)" >&2
 H="$HERE/.cache/balatro-headless-$TAG"
 if [ ! -d "$H/.git" ]; then
-  git clone -q --depth 1 --branch "$TAG" "$REPO" "$H"
+  git init -q "$H" && git -C "$H" fetch -q --depth 1 "$REPO" "$SHA" && git -C "$H" checkout -q FETCH_HEAD
 fi
 HEAD="$(git -C "$H" rev-parse HEAD)"
 if [ "$HEAD" != "$SHA" ]; then
-  echo "verify: $H is at $HEAD, not the pinned $SHA (a moved tag, or an edited cache). Delete .cache/ to fetch it again; if it still differs, the tag was moved: don't trust it." >&2
+  echo "verify: $H is at $HEAD, not the pinned $SHA (an edited cache). Delete .cache/ to fetch it again." >&2
   exit 3
 fi
 if [ -n "$(git -C "$H" status --porcelain --untracked-files=no)" ]; then
