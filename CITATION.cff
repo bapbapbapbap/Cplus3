@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use the C+++ benchmark, cite it as below. Rules: SPEC.md v1.0."
+title: "C+++: a benchmark for taking a fresh Balatro profile to 100%"
+type: software
+authors:
+  - family-names: Hadjiyanis
+    given-names: Jacob
+    orcid: "https://orcid.org/0009-0003-3482-9888"
+license: MIT
+repository-code: "https://github.com/bapbapbapbap/Cplus3"
+keywords:
+  - Balatro
+  - benchmark
+  - game AI
