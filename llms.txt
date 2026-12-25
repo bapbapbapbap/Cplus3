@@ -1,14 +1,15 @@
 # Cplus3
 
-> The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's own profile bar, proven by a log of every run's seed and moves replayed on the game's own code. Contains none of the game; you verify against your own copy.
+> The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's own profile bar, in one attempt played by a judge that owns the game and deals the seeds, while the agent sees only what a player sees. The judge's log replays on the game's own code. Contains none of the game; you verify against your own copy.
 
 Read in this order; each file is short:
 
-- [SPEC.md](SPEC.md): the rules (v1.0-draft): what C+++ is, the score (runs in one attempt), what a run is, seeds, proof, the two tiers, what replay can't prove.
+- [SPEC.md](SPEC.md): the rules (v1.0-draft): what C+++ is, the score (runs in one attempt), what a run is, seeds, the judge, the three tables (ranked reruns, self-judged, logged), what each proves.
 - [boxes.txt](boxes.txt): the 525 boxes, one per line, `<part>:<game key>`; generated from the game's source, never edited by hand.
-- [SUBMIT.md](SUBMIT.md): how to write a log, get the game's source from your copy, verify, and open a pull request.
-- [LEADERBOARD.md](LEADERBOARD.md): the ranking; [entries/](entries/): one file (and later a log) per entry.
-- [verify](verify): the judge, a wrapper around balatro-headless's `tools/cplus3_verify.py` at a pinned tag.
-- The log format lives in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
+- [SUBMIT.md](SUBMIT.md): the three ways to enter (rerun, self-judged, logged), getting the game's source from your copy, the build hash, verifying, the pull request.
+- [LEADERBOARD.md](LEADERBOARD.md): the three tables; [entries/](entries/): one folder per entry (`entry.md`, the log, `verify.json`).
+- [verify](verify): replays a log, a wrapper around balatro-headless's `tools/cplus3_verify.py` pinned to a tag and its commit.
+- The judge, its agent protocol and its sandbox live in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md
+- The log format: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
 
-Status (2026-12-24): draft, private. Entry 001 (balatro-headless, fresh-003) is pending its untouched proof and a fairness audit that found problems (see the entry).
+Status (2026-12-25): draft, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-001, the same bot through the judge) is self-judged and not played yet.
