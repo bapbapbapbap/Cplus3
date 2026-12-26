@@ -1,3 +1,4 @@
 # Judge releases accepted by C+++ v1.0, oldest first: <balatro-headless tag> <commit>. Read by verify. Faults and fixes: JUDGES.md.
 cplus3-judge-v1 ee940cc10aaa33648a25636091c34b6b4ee2d299
 cplus3-judge-v1.1 81252ee8ecf0b6baaea19115812393bb9b137b25
+cplus3-judge-v1.2 8437844e1512d5e0f20d473d1c5032d590247b2d

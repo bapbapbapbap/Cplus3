@@ -19,7 +19,7 @@ There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranke
 2. **Ask for a rerun:** open an issue with the agent's link, start command and run limit. The maintainer, or anyone else, runs one attempt from a fresh
    profile:
 
-       python3 tools/cplus3_judge.py --src <game source> --fast --attempt <name> --agent "<start command>" [--runs <the entrant's limit>]
+       python3 tools/cplus3_judge.py --src <game source> --attempt <name> --agent "<start command>" [--runs <the entrant's limit>]
 
    This runs in balatro-headless at the newest release in [JUDGES.md](JUDGES.md). If the judge or the agent crashes, start the same line again:
    the attempt goes on.
