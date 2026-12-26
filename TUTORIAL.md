@@ -27,12 +27,12 @@ Put the game's source at `$C3/source`.
 
 ## 2. Get the judge
 
-The judge is balatro-headless's `tools/cplus3_judge.py`, at the newest release in [judges.txt](judges.txt) (now `cplus3-judge-v1.1`).
+The judge is balatro-headless's `tools/cplus3_judge.py`, at the newest release in [judges.txt](judges.txt) (now `cplus3-judge-v1.2`). The output shown below was recorded on v1.1 (`81252ee`); on v1.2 only the commit differs.
 
     cd $C3
     git clone https://github.com/bapbapbapbap/balatro-headless
     cd balatro-headless
-    git checkout cplus3-judge-v1.1
+    git checkout cplus3-judge-v1.2
     python3 -m venv .venv
     . .venv/bin/activate
     pip install numpy==2.5.4 cython==3.3.1 setuptools==84.2.1
@@ -228,8 +228,9 @@ Start from `random_agent.py` and replace `choose`. Any language works: the proto
   environment. So your agent's Python packages must be installed in the judge's venv. Writable: `/tmp` only.
 - **A stop between runs resumes with the same line.** Start the judge again with the same command and it goes on from its files. The header
   counts the restarts, and `ready` gives back `runs_played` and your notes.
-- **In `cplus3-judge-v1.1`, a stop in the middle of a run doesn't resume.** Whether the judge was killed or the agent exited, the restart
-  ends with `KeyError: 'final'`. So don't let your agent die mid-run: catch your own errors and answer `{"abandon": why}`.
+- **A stop in the middle of a run resumes too** (since `cplus3-judge-v1.2`; in v1.1 the restart ended with `KeyError: 'final'`). The run cut
+  short replays and ends where its moves leave it, and still counts. So don't let your agent die mid-run: catch your own errors and answer
+  `{"abandon": why}`.
 - **`{"abandon": why}` counts as a run.** It quits to the main menu, as a player can, and the run's log line just stops.
 - **An illegal move ends the attempt, unfinished.** So does any message the protocol doesn't allow. The attempt is scored on the boxes it
   reached. Send only moves from `moves` (with a card face down in hand, a play may name any lead-card variant: see "A run" in the
