@@ -18,7 +18,8 @@ The entrant ran a listed judge release. The judge saw the seeds and the view, bu
 
 | Entry | Runs to 525 | Boxes | Attempts played | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
 |---|---|---|---|---|---|---|---|
-| [002: balatro-headless, add7 (judged-004)](entries/002-balatro-headless-judged-004/entry.md) | | | 4 | | | | **stopped** in run 3,326 at 378 boxes: judge v1.1 fault 2 ([JUDGES.md](JUDGES.md)), log not verified; judged-005 plays on v1.2 |
+| [003: balatro-headless, add7 (judged-005)](entries/003-balatro-headless-judged-005/entry.md) | 4,935 | 525 | 5 | 665,164 | 6.809 | Intel Core Ultra 9 285H (16 logical CPUs); 1 attempt | **verified**: `verify` valid on the untouched game |
+| [002: balatro-headless, add7 (judged-004)](entries/002-balatro-headless-judged-004/entry.md) | | | 4 | | | | **stopped** in run 3,326 at 378 boxes: judge v1.1 fault 2 ([JUDGES.md](JUDGES.md)), log not verified |
 
 ## Logged attempts (listed, not ranked)
 

@@ -14,4 +14,4 @@ Read in this order; each file is short:
 - The judge, its agent protocol and its sandbox live in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md
 - The log format: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
 
-Status (2026-12-25): v1.0, frozen, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-004, the same bot through the judge) is self-judged and playing.
+Status (2026-12-26): v1.0, frozen, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-004, the same bot through the judge) is self-judged and stopped. Entry 003 (judged-005, the same bot through judge v1.2) is self-judged: 4,935 runs to 525, verified.

@@ -1,0 +1,1753 @@
+{
+ "valid": true,
+ "first_mismatch": null,
+ "game_build": "7d4896cbb715478c823bdaad99dbcfa8e4153f713c92d5407d05bb93a8c463ae",
+ "verifier": {
+  "harness_commit": "8437844e1512d5e0f20d473d1c5032d590247b2d",
+  "replay_set": "ordered",
+  "game": "untouched"
+ },
+ "runs": 4935,
+ "boxes_by_run": [
+  {
+   "run": 1,
+   "ticked": [
+    "collect:b_blue",
+    "collect:b_magic",
+    "collect:b_yellow",
+    "collect:bl_arm",
+    "collect:bl_big",
+    "collect:bl_final_leaf",
+    "collect:bl_goad",
+    "collect:bl_head",
+    "collect:bl_hook",
+    "collect:bl_needle",
+    "collect:bl_pillar",
+    "collect:bl_small",
+    "collect:bl_wall",
+    "collect:c_aura",
+    "collect:c_chariot",
+    "collect:c_cryptid",
+    "collect:c_earth",
+    "collect:c_ectoplasm",
+    "collect:c_empress",
+    "collect:c_familiar",
+    "collect:c_fool",
+    "collect:c_high_priestess",
+    "collect:c_judgement",
+    "collect:c_mars",
+    "collect:c_mercury",
+    "collect:c_neptune",
+    "collect:c_pluto",
+    "collect:c_saturn",
+    "collect:c_temperance",
+    "collect:c_uranus",
+    "collect:c_venus",
+    "collect:c_wheel_of_fortune",
+    "collect:e_base",
+    "collect:e_foil",
+    "collect:e_negative",
+    "collect:j_abstract",
+    "collect:j_banner",
+    "collect:j_blackboard",
+    "collect:j_blue_joker",
+    "collect:j_bull",
+    "collect:j_chaos",
+    "collect:j_constellation",
+    "collect:j_egg",
+    "collect:j_gift",
+    "collect:j_gros_michel",
+    "collect:j_misprint",
+    "collect:j_raised_fist",
+    "collect:j_square",
+    "collect:j_supernova",
+    "collect:j_troubadour",
+    "collect:p_arcana_jumbo_1",
+    "collect:p_arcana_jumbo_2",
+    "collect:p_arcana_normal_3",
+    "collect:p_arcana_normal_4",
+    "collect:p_buffoon_jumbo_1",
+    "collect:p_buffoon_normal_1",
+    "collect:p_celestial_jumbo_2",
+    "collect:p_celestial_normal_1",
+    "collect:p_celestial_normal_2",
+    "collect:p_celestial_normal_3",
+    "collect:p_celestial_normal_4",
+    "collect:p_spectral_mega_1",
+    "collect:p_spectral_normal_1",
+    "collect:p_spectral_normal_2",
+    "collect:v_overstock_norm"
+   ]
+  },
+  {
+   "run": 2,
+   "ticked": [
+    "collect:b_black",
+    "collect:b_green",
+    "collect:b_nebula",
+    "collect:bl_final_vessel",
+    "collect:bl_fish",
+    "collect:bl_house",
+    "collect:bl_tooth",
+    "collect:c_emperor",
+    "collect:c_grim",
+    "collect:c_heirophant",
+    "collect:c_hermit",
+    "collect:c_jupiter",
+    "collect:c_magician",
+    "collect:c_soul",
+    "collect:c_world",
+    "collect:e_holo",
+    "collect:e_polychrome",
+    "collect:j_burglar",
+    "collect:j_delayed_grat",
+    "collect:j_gluttenous_joker",
+    "collect:j_marble",
+    "collect:j_mystic_summit",
+    "collect:j_obelisk",
+    "collect:j_oops",
+    "collect:j_perkeo",
+    "collect:j_ramen",
+    "collect:j_smiley",
+    "collect:p_arcana_normal_1",
+    "collect:p_arcana_normal_2",
+    "collect:p_buffoon_normal_2",
+    "collect:p_celestial_jumbo_1",
+    "collect:p_spectral_jumbo_1",
+    "collect:v_clearance_sale",
+    "collect:v_telescope"
+   ]
+  },
+  {
+   "run": 3,
+   "ticked": [
+    "collect:b_checkered",
+    "collect:bl_final_acorn",
+    "collect:bl_manacle",
+    "collect:bl_wheel",
+    "collect:c_hanged_man",
+    "collect:c_justice",
+    "collect:c_moon",
+    "collect:c_sun",
+    "collect:j_card_sharp",
+    "collect:j_cloud_9",
+    "collect:j_credit_card",
+    "collect:j_green_joker",
+    "collect:j_runner",
+    "collect:j_sly",
+    "collect:j_space",
+    "collect:j_swashbuckler",
+    "collect:p_arcana_mega_2",
+    "collect:p_buffoon_mega_1",
+    "collect:v_seed_money"
+   ]
+  },
+  {
+   "run": 4,
+   "ticked": [
+    "collect:bl_club",
+    "collect:c_immolate",
+    "collect:c_incantation",
+    "collect:c_talisman",
+    "collect:c_tower",
+    "collect:j_business",
+    "collect:j_flash",
+    "collect:j_trousers",
+    "collect:v_reroll_surplus"
+   ]
+  },
+  {
+   "run": 5,
+   "ticked": [
+    "collect:b_abandoned",
+    "collect:bl_flint",
+    "collect:bl_mouth",
+    "collect:bl_window",
+    "collect:j_baseball",
+    "collect:j_hanging_chad",
+    "collect:j_hologram",
+    "collect:j_splash",
+    "collect:j_to_the_moon",
+    "collect:j_vampire",
+    "collect:p_arcana_mega_1",
+    "collect:p_celestial_mega_1",
+    "collect:v_hieroglyph"
+   ]
+  },
+  {
+   "run": 6,
+   "ticked": [
+    "collect:bl_final_bell",
+    "collect:j_fibonacci",
+    "collect:j_fortune_teller",
+    "collect:j_golden",
+    "collect:j_hallucination",
+    "collect:v_grabber"
+   ]
+  },
+  {
+   "run": 7,
+   "ticked": [
+    "collect:bl_eye",
+    "collect:bl_final_heart",
+    "collect:bl_mark",
+    "collect:bl_ox",
+    "collect:c_trance",
+    "collect:j_blueprint",
+    "collect:j_ice_cream",
+    "collect:j_superposition"
+   ]
+  },
+  {
+   "run": 8,
+   "ticked": [
+    "collect:c_lovers",
+    "collect:j_jolly",
+    "collect:j_rocket",
+    "collect:v_paint_brush"
+   ]
+  },
+  {
+   "run": 9,
+   "ticked": [
+    "collect:j_hiker"
+   ]
+  },
+  {
+   "run": 10,
+   "ticked": [
+    "collect:j_matador",
+    "collect:j_midas_mask",
+    "collect:j_riff_raff",
+    "collect:j_stencil"
+   ]
+  },
+  {
+   "run": 11,
+   "ticked": [
+    "collect:c_devil",
+    "collect:j_burnt",
+    "collect:j_cavendish",
+    "collect:j_four_fingers"
+   ]
+  },
+  {
+   "run": 12,
+   "ticked": [
+    "collect:b_zodiac",
+    "collect:bl_serpent",
+    "collect:j_clever"
+   ]
+  },
+  {
+   "run": 13,
+   "ticked": [
+    "collect:j_reserved_parking",
+    "collect:j_todo_list",
+    "collect:p_celestial_mega_2"
+   ]
+  },
+  {
+   "run": 14,
+   "ticked": [
+    "collect:c_death",
+    "collect:c_strength",
+    "collect:j_acrobat",
+    "collect:j_odd_todd",
+    "collect:j_popcorn",
+    "collect:j_red_card"
+   ]
+  },
+  {
+   "run": 15,
+   "ticked": [
+    "collect:bl_water",
+    "collect:c_star",
+    "collect:j_even_steven",
+    "collect:j_half"
+   ]
+  },
+  {
+   "run": 16,
+   "ticked": [
+    "collect:j_greedy_joker",
+    "collect:j_juggler",
+    "collect:j_mad",
+    "collect:j_mail"
+   ]
+  },
+  {
+   "run": 17,
+   "ticked": [
+    "collect:bl_plant",
+    "collect:j_turtle_bean"
+   ]
+  },
+  {
+   "run": 18,
+   "ticked": [
+    "collect:bl_psychic",
+    "collect:j_bootstraps",
+    "collect:j_faceless"
+   ]
+  },
+  {
+   "run": 19,
+   "ticked": [
+    "collect:j_lusty_joker"
+   ]
+  },
+  {
+   "run": 20,
+   "ticked": [
+    "collect:j_campfire",
+    "collect:j_ceremonial",
+    "collect:j_crafty",
+    "collect:j_photograph",
+    "collect:j_ride_the_bus",
+    "collect:j_selzer"
+   ]
+  },
+  {
+   "run": 21,
+   "ticked": [
+    "collect:j_cartomancer"
+   ]
+  },
+  {
+   "run": 22,
+   "ticked": [
+    "collect:j_trio"
+   ]
+  },
+  {
+   "run": 24,
+   "ticked": [
+    "collect:v_overstock_plus"
+   ]
+  },
+  {
+   "run": 25,
+   "ticked": [
+    "collect:v_planet_tycoon",
+    "collect:v_tarot_tycoon"
+   ]
+  },
+  {
+   "run": 26,
+   "ticked": [
+    "collect:j_8_ball",
+    "collect:j_flower_pot"
+   ]
+  },
+  {
+   "run": 27,
+   "ticked": [
+    "collect:b_painted",
+    "collect:j_dna"
+   ]
+  },
+  {
+   "run": 29,
+   "ticked": [
+    "collect:c_black_hole",
+    "collect:j_wrathful_joker"
+   ]
+  },
+  {
+   "run": 34,
+   "ticked": [
+    "collect:j_family",
+    "collect:j_invisible"
+   ]
+  },
+  {
+   "run": 35,
+   "ticked": [
+    "collect:j_walkie_talkie"
+   ]
+  },
+  {
+   "run": 37,
+   "ticked": [
+    "collect:j_mr_bones"
+   ]
+  },
+  {
+   "run": 39,
+   "ticked": [
+    "collect:j_ancient",
+    "collect:j_crazy",
+    "collect:j_droll"
+   ]
+  },
+  {
+   "run": 42,
+   "ticked": [
+    "collect:j_erosion",
+    "collect:j_scary_face",
+    "collect:v_nacho_tong"
+   ]
+  },
+  {
+   "run": 44,
+   "ticked": [
+    "collect:j_devious"
+   ]
+  },
+  {
+   "run": 45,
+   "ticked": [
+    "collect:j_idol"
+   ]
+  },
+  {
+   "run": 49,
+   "ticked": [
+    "collect:j_mime",
+    "collect:j_smeared",
+    "collect:p_standard_normal_1"
+   ]
+  },
+  {
+   "run": 54,
+   "ticked": [
+    "collect:j_lucky_cat"
+   ]
+  },
+  {
+   "run": 56,
+   "ticked": [
+    "collect:j_luchador"
+   ]
+  },
+  {
+   "run": 60,
+   "ticked": [
+    "collect:j_madness"
+   ]
+  },
+  {
+   "run": 61,
+   "ticked": [
+    "collect:c_deja_vu"
+   ]
+  },
+  {
+   "run": 62,
+   "ticked": [
+    "collect:c_medium",
+    "collect:j_drunkard"
+   ]
+  },
+  {
+   "run": 64,
+   "ticked": [
+    "collect:v_money_tree"
+   ]
+  },
+  {
+   "run": 67,
+   "ticked": [
+    "collect:b_anaglyph",
+    "collect:j_stone"
+   ]
+  },
+  {
+   "run": 68,
+   "ticked": [
+    "collect:tag_double"
+   ]
+  },
+  {
+   "run": 72,
+   "ticked": [
+    "collect:j_zany"
+   ]
+  },
+  {
+   "run": 73,
+   "ticked": [
+    "collect:j_order"
+   ]
+  },
+  {
+   "run": 77,
+   "ticked": [
+    "collect:j_chicot"
+   ]
+  },
+  {
+   "run": 83,
+   "ticked": [
+    "collect:j_diet_cola",
+    "collect:j_wily"
+   ]
+  },
+  {
+   "run": 86,
+   "ticked": [
+    "collect:j_scholar",
+    "collect:j_shortcut"
+   ]
+  },
+  {
+   "run": 87,
+   "ticked": [
+    "collect:j_steel_joker"
+   ]
+  },
+  {
+   "run": 89,
+   "ticked": [
+    "collect:j_drivers_license",
+    "collect:j_trading"
+   ]
+  },
+  {
+   "run": 90,
+   "ticked": [
+    "collect:j_caino"
+   ]
+  },
+  {
+   "run": 93,
+   "ticked": [
+    "collect:b_plasma"
+   ]
+  },
+  {
+   "run": 94,
+   "ticked": [
+    "collect:j_certificate"
+   ]
+  },
+  {
+   "run": 99,
+   "ticked": [
+    "collect:j_ring_master"
+   ]
+  },
+  {
+   "run": 125,
+   "ticked": [
+    "collect:j_loyalty_card"
+   ]
+  },
+  {
+   "run": 139,
+   "ticked": [
+    "collect:j_sock_and_buskin"
+   ]
+  },
+  {
+   "run": 146,
+   "ticked": [
+    "collect:j_castle"
+   ]
+  },
+  {
+   "run": 156,
+   "ticked": [
+    "collect:j_shoot_the_moon",
+    "collect:j_vagabond"
+   ]
+  },
+  {
+   "run": 178,
+   "ticked": [
+    "collect:j_hack"
+   ]
+  },
+  {
+   "run": 182,
+   "ticked": [
+    "collect:p_standard_mega_1"
+   ]
+  },
+  {
+   "run": 184,
+   "ticked": [
+    "collect:j_seance"
+   ]
+  },
+  {
+   "run": 195,
+   "ticked": [
+    "collect:j_sixth_sense"
+   ]
+  },
+  {
+   "run": 200,
+   "ticked": [
+    "collect:b_erratic"
+   ]
+  },
+  {
+   "run": 221,
+   "ticked": [
+    "collect:j_baron"
+   ]
+  },
+  {
+   "run": 232,
+   "ticked": [
+    "collect:v_reroll_glut"
+   ]
+  },
+  {
+   "run": 250,
+   "ticked": [
+    "collect:j_dusk"
+   ]
+  },
+  {
+   "run": 254,
+   "ticked": [
+    "collect:j_tribe"
+   ]
+  },
+  {
+   "run": 285,
+   "ticked": [
+    "collect:j_bloodstone"
+   ]
+  },
+  {
+   "run": 288,
+   "ticked": [
+    "collect:j_arrowhead"
+   ]
+  },
+  {
+   "run": 295,
+   "ticked": [
+    "collect:j_pareidolia"
+   ]
+  },
+  {
+   "run": 300,
+   "ticked": [
+    "collect:v_palette"
+   ]
+  },
+  {
+   "run": 342,
+   "ticked": [
+    "collect:b_ghost"
+   ]
+  },
+  {
+   "run": 343,
+   "ticked": [
+    "collect:c_hex"
+   ]
+  },
+  {
+   "run": 360,
+   "ticked": [
+    "collect:c_ceres",
+    "collect:c_planet_x"
+   ]
+  },
+  {
+   "run": 379,
+   "ticked": [
+    "collect:c_eris"
+   ]
+  },
+  {
+   "run": 382,
+   "ticked": [
+    "collect:j_brainstorm"
+   ]
+  },
+  {
+   "run": 384,
+   "ticked": [
+    "collect:j_astronomer"
+   ]
+  },
+  {
+   "run": 388,
+   "ticked": [
+    "collect:tag_economy",
+    "collect:tag_foil",
+    "collect:tag_polychrome",
+    "collect:tag_rare",
+    "collect:tag_skip",
+    "collect:tag_voucher"
+   ]
+  },
+  {
+   "run": 389,
+   "ticked": [
+    "collect:tag_charm",
+    "collect:tag_juggle",
+    "collect:tag_uncommon"
+   ]
+  },
+  {
+   "run": 390,
+   "ticked": [
+    "collect:tag_d_six",
+    "collect:tag_ethereal",
+    "collect:tag_handy",
+    "collect:tag_meteor",
+    "collect:tag_top_up"
+   ]
+  },
+  {
+   "run": 394,
+   "ticked": [
+    "collect:tag_coupon",
+    "collect:tag_garbage"
+   ]
+  },
+  {
+   "run": 395,
+   "ticked": [
+    "collect:tag_holo"
+   ]
+  },
+  {
+   "run": 396,
+   "ticked": [
+    "collect:tag_negative"
+   ]
+  },
+  {
+   "run": 397,
+   "ticked": [
+    "collect:tag_investment"
+   ]
+  },
+  {
+   "run": 398,
+   "ticked": [
+    "collect:tag_standard"
+   ]
+  },
+  {
+   "run": 401,
+   "ticked": [
+    "collect:tag_boss",
+    "collect:tag_buffoon",
+    "collect:tag_orbital"
+   ]
+  },
+  {
+   "run": 410,
+   "ticked": [
+    "collect:j_duo"
+   ]
+  },
+  {
+   "run": 411,
+   "ticked": [
+    "collect:j_triboulet"
+   ]
+  },
+  {
+   "run": 428,
+   "ticked": [
+    "collect:j_rough_gem"
+   ]
+  },
+  {
+   "run": 440,
+   "ticked": [
+    "collect:v_blank"
+   ]
+  },
+  {
+   "run": 447,
+   "ticked": [
+    "collect:j_seeing_double"
+   ]
+  },
+  {
+   "run": 460,
+   "ticked": [
+    "collect:j_satellite",
+    "collect:v_petroglyph"
+   ]
+  },
+  {
+   "run": 461,
+   "ticked": [
+    "collect:j_onyx_agate"
+   ]
+  },
+  {
+   "run": 462,
+   "ticked": [
+    "collect:v_magic_trick"
+   ]
+  },
+  {
+   "run": 466,
+   "ticked": [
+    "collect:v_directors_cut",
+    "collect:v_hone",
+    "collect:v_retcon"
+   ]
+  },
+  {
+   "run": 486,
+   "ticked": [
+    "collect:j_yorick",
+    "deck:b_blue",
+    "joker:j_banner",
+    "joker:j_chaos",
+    "joker:j_devious",
+    "joker:j_duo",
+    "joker:j_madness",
+    "joker:j_swashbuckler"
+   ]
+  },
+  {
+   "run": 488,
+   "ticked": [
+    "collect:j_throwback"
+   ]
+  },
+  {
+   "run": 490,
+   "ticked": [
+    "collect:j_merry_andy"
+   ]
+  },
+  {
+   "run": 543,
+   "ticked": [
+    "collect:j_wee"
+   ]
+  },
+  {
+   "run": 544,
+   "ticked": [
+    "collect:j_ticket"
+   ]
+  },
+  {
+   "run": 563,
+   "ticked": [
+    "collect:j_stuntman"
+   ]
+  },
+  {
+   "run": 577,
+   "ticked": [
+    "collect:v_liquidation"
+   ]
+  },
+  {
+   "run": 587,
+   "ticked": [
+    "collect:j_hit_the_road"
+   ]
+  },
+  {
+   "run": 589,
+   "ticked": [
+    "deck:b_erratic",
+    "joker:j_blackboard",
+    "joker:j_constellation",
+    "joker:j_green_joker",
+    "joker:j_misprint",
+    "joker:j_sly",
+    "joker:j_ticket"
+   ]
+  },
+  {
+   "run": 606,
+   "ticked": [
+    "deck:b_nebula",
+    "joker:j_baron",
+    "joker:j_baseball",
+    "joker:j_dusk",
+    "joker:j_flash",
+    "joker:j_ramen",
+    "joker:j_stuntman"
+   ]
+  },
+  {
+   "run": 617,
+   "ticked": [
+    "deck:b_green",
+    "joker:j_bootstraps",
+    "joker:j_ceremonial"
+   ]
+  },
+  {
+   "run": 723,
+   "ticked": [
+    "collect:v_wasteful",
+    "deck:b_abandoned",
+    "joker:j_abstract",
+    "joker:j_family"
+   ]
+  },
+  {
+   "run": 896,
+   "ticked": [
+    "deck:b_checkered",
+    "joker:j_acrobat",
+    "joker:j_pareidolia"
+   ]
+  },
+  {
+   "run": 904,
+   "ticked": [
+    "challenge:c_city_1"
+   ]
+  },
+  {
+   "run": 906,
+   "ticked": [
+    "challenge:c_mad_world_1"
+   ]
+  },
+  {
+   "run": 909,
+   "ticked": [
+    "challenge:c_rich_1"
+   ]
+  },
+  {
+   "run": 910,
+   "ticked": [
+    "challenge:c_non_perishable_1"
+   ]
+  },
+  {
+   "run": 911,
+   "ticked": [
+    "challenge:c_medusa_1"
+   ]
+  },
+  {
+   "run": 912,
+   "ticked": [
+    "challenge:c_double_nothing_1"
+   ]
+  },
+  {
+   "run": 913,
+   "ticked": [
+    "challenge:c_typecast_1"
+   ]
+  },
+  {
+   "run": 916,
+   "ticked": [
+    "challenge:c_inflation_1"
+   ]
+  },
+  {
+   "run": 917,
+   "ticked": [
+    "challenge:c_bram_poker_1"
+   ]
+  },
+  {
+   "run": 922,
+   "ticked": [
+    "challenge:c_omelette_1"
+   ]
+  },
+  {
+   "run": 923,
+   "ticked": [
+    "challenge:c_monolith_1"
+   ]
+  },
+  {
+   "run": 936,
+   "ticked": [
+    "challenge:c_xray_1"
+   ]
+  },
+  {
+   "run": 938,
+   "ticked": [
+    "challenge:c_five_card_1"
+   ]
+  },
+  {
+   "run": 948,
+   "ticked": [
+    "challenge:c_blast_off_1"
+   ]
+  },
+  {
+   "run": 958,
+   "ticked": [
+    "challenge:c_luxury_1"
+   ]
+  },
+  {
+   "run": 990,
+   "ticked": [
+    "challenge:c_knife_1"
+   ]
+  },
+  {
+   "run": 1008,
+   "ticked": [
+    "challenge:c_golden_needle_1"
+   ]
+  },
+  {
+   "run": 1149,
+   "ticked": [
+    "challenge:c_cruelty_1"
+   ]
+  },
+  {
+   "run": 1189,
+   "ticked": [
+    "challenge:c_fragile_1"
+   ]
+  },
+  {
+   "run": 1774,
+   "ticked": [
+    "challenge:c_jokerless_1"
+   ]
+  },
+  {
+   "run": 1775,
+   "ticked": [
+    "collect:p_standard_jumbo_1",
+    "collect:p_standard_normal_3",
+    "collect:p_standard_normal_4",
+    "collect:v_illusion"
+   ]
+  },
+  {
+   "run": 1776,
+   "ticked": [
+    "collect:c_ankh",
+    "collect:c_ouija",
+    "collect:p_standard_jumbo_2",
+    "collect:p_standard_normal_2",
+    "collect:v_crystal_ball",
+    "collect:v_omen_globe"
+   ]
+  },
+  {
+   "run": 1777,
+   "ticked": [
+    "collect:c_sigil",
+    "collect:c_wraith"
+   ]
+  },
+  {
+   "run": 1778,
+   "ticked": [
+    "collect:v_planet_merchant"
+   ]
+  },
+  {
+   "run": 1780,
+   "ticked": [
+    "collect:p_standard_mega_2"
+   ]
+  },
+  {
+   "run": 1781,
+   "ticked": [
+    "collect:v_tarot_merchant"
+   ]
+  },
+  {
+   "run": 1783,
+   "ticked": [
+    "collect:v_antimatter"
+   ]
+  },
+  {
+   "run": 1784,
+   "ticked": [
+    "collect:v_glow_up"
+   ]
+  },
+  {
+   "run": 1799,
+   "ticked": [
+    "collect:v_observatory"
+   ]
+  },
+  {
+   "run": 1802,
+   "ticked": [
+    "collect:v_recyclomancy"
+   ]
+  },
+  {
+   "run": 1904,
+   "ticked": [
+    "joker:j_invisible",
+    "joker:j_square"
+   ]
+  },
+  {
+   "run": 1970,
+   "ticked": [
+    "joker:j_troubadour"
+   ]
+  },
+  {
+   "run": 1979,
+   "ticked": [
+    "joker:j_burnt",
+    "joker:j_vagabond",
+    "joker:j_yorick"
+   ]
+  },
+  {
+   "run": 1988,
+   "ticked": [
+    "collect:j_glass"
+   ]
+  },
+  {
+   "run": 2038,
+   "ticked": [
+    "joker:j_blue_joker",
+    "joker:j_idol",
+    "joker:j_supernova"
+   ]
+  },
+  {
+   "run": 2059,
+   "ticked": [
+    "joker:j_burglar",
+    "joker:j_riff_raff",
+    "joker:j_trio"
+   ]
+  },
+  {
+   "run": 2061,
+   "ticked": [
+    "joker:j_bloodstone",
+    "joker:j_card_sharp",
+    "joker:j_dna"
+   ]
+  },
+  {
+   "run": 2190,
+   "ticked": [
+    "joker:j_brainstorm",
+    "joker:j_golden",
+    "joker:j_hit_the_road"
+   ]
+  },
+  {
+   "run": 2275,
+   "ticked": [
+    "joker:j_hack"
+   ]
+  },
+  {
+   "run": 2318,
+   "ticked": [
+    "joker:j_trading",
+    "joker:j_tribe"
+   ]
+  },
+  {
+   "run": 2361,
+   "ticked": [
+    "joker:j_order",
+    "joker:j_raised_fist"
+   ]
+  },
+  {
+   "run": 2566,
+   "ticked": [
+    "joker:j_ring_master",
+    "joker:j_trousers"
+   ]
+  },
+  {
+   "run": 2642,
+   "ticked": [
+    "joker:j_perkeo"
+   ]
+  },
+  {
+   "run": 2669,
+   "ticked": [
+    "joker:j_cavendish",
+    "joker:j_crafty"
+   ]
+  },
+  {
+   "run": 2674,
+   "ticked": [
+    "joker:j_midas_mask"
+   ]
+  },
+  {
+   "run": 2841,
+   "ticked": [
+    "joker:j_luchador"
+   ]
+  },
+  {
+   "run": 2894,
+   "ticked": [
+    "joker:j_blueprint",
+    "joker:j_mystic_summit",
+    "joker:j_smeared"
+   ]
+  },
+  {
+   "run": 2907,
+   "ticked": [
+    "joker:j_egg",
+    "joker:j_turtle_bean"
+   ]
+  },
+  {
+   "run": 3094,
+   "ticked": [
+    "joker:j_bull",
+    "joker:j_mime"
+   ]
+  },
+  {
+   "run": 3096,
+   "ticked": [
+    "joker:j_merry_andy"
+   ]
+  },
+  {
+   "run": 3183,
+   "ticked": [
+    "joker:j_seance",
+    "joker:j_space"
+   ]
+  },
+  {
+   "run": 3217,
+   "ticked": [
+    "joker:j_droll",
+    "joker:j_mail"
+   ]
+  },
+  {
+   "run": 3282,
+   "ticked": [
+    "joker:j_sixth_sense"
+   ]
+  },
+  {
+   "run": 3286,
+   "ticked": [
+    "joker:j_crazy",
+    "joker:j_flower_pot",
+    "joker:j_fortune_teller"
+   ]
+  },
+  {
+   "run": 3296,
+   "ticked": [
+    "joker:j_four_fingers",
+    "joker:j_smiley"
+   ]
+  },
+  {
+   "run": 3340,
+   "ticked": [
+    "joker:j_glass",
+    "joker:j_half"
+   ]
+  },
+  {
+   "run": 3349,
+   "ticked": [
+    "joker:j_scary_face",
+    "joker:j_superposition"
+   ]
+  },
+  {
+   "run": 3446,
+   "ticked": [
+    "joker:j_diet_cola"
+   ]
+  },
+  {
+   "run": 3490,
+   "ticked": [
+    "joker:j_erosion",
+    "joker:j_greedy_joker"
+   ]
+  },
+  {
+   "run": 3493,
+   "ticked": [
+    "joker:j_campfire",
+    "joker:j_gros_michel"
+   ]
+  },
+  {
+   "run": 3524,
+   "ticked": [
+    "joker:j_selzer"
+   ]
+  },
+  {
+   "run": 3549,
+   "ticked": [
+    "joker:j_throwback"
+   ]
+  },
+  {
+   "run": 3589,
+   "ticked": [
+    "joker:j_8_ball"
+   ]
+  },
+  {
+   "run": 3633,
+   "ticked": [
+    "joker:j_matador",
+    "joker:j_scholar"
+   ]
+  },
+  {
+   "run": 3664,
+   "ticked": [
+    "joker:j_credit_card",
+    "joker:j_fibonacci"
+   ]
+  },
+  {
+   "run": 3701,
+   "ticked": [
+    "joker:j_faceless"
+   ]
+  },
+  {
+   "run": 3715,
+   "ticked": [
+    "joker:j_stencil"
+   ]
+  },
+  {
+   "run": 3724,
+   "ticked": [
+    "joker:j_ancient"
+   ]
+  },
+  {
+   "run": 3742,
+   "ticked": [
+    "joker:j_wily"
+   ]
+  },
+  {
+   "run": 3787,
+   "ticked": [
+    "joker:j_runner",
+    "joker:j_shortcut"
+   ]
+  },
+  {
+   "run": 3802,
+   "ticked": [
+    "joker:j_chicot",
+    "joker:j_satellite"
+   ]
+  },
+  {
+   "run": 3833,
+   "ticked": [
+    "joker:j_zany"
+   ]
+  },
+  {
+   "run": 3898,
+   "ticked": [
+    "joker:j_business",
+    "joker:j_oops"
+   ]
+  },
+  {
+   "run": 3947,
+   "ticked": [
+    "joker:j_castle",
+    "joker:j_wrathful_joker"
+   ]
+  },
+  {
+   "run": 3956,
+   "ticked": [
+    "joker:j_hiker",
+    "joker:j_triboulet"
+   ]
+  },
+  {
+   "run": 3960,
+   "ticked": [
+    "joker:j_drunkard"
+   ]
+  },
+  {
+   "run": 3994,
+   "ticked": [
+    "joker:j_todo_list"
+   ]
+  },
+  {
+   "run": 4041,
+   "ticked": [
+    "joker:j_gluttenous_joker"
+   ]
+  },
+  {
+   "run": 4047,
+   "ticked": [
+    "joker:j_wee"
+   ]
+  },
+  {
+   "run": 4051,
+   "ticked": [
+    "joker:j_arrowhead",
+    "joker:j_sock_and_buskin"
+   ]
+  },
+  {
+   "run": 4089,
+   "ticked": [
+    "joker:j_caino"
+   ]
+  },
+  {
+   "run": 4097,
+   "ticked": [
+    "joker:j_walkie_talkie"
+   ]
+  },
+  {
+   "run": 4131,
+   "ticked": [
+    "joker:j_reserved_parking"
+   ]
+  },
+  {
+   "run": 4156,
+   "ticked": [
+    "joker:j_juggler"
+   ]
+  },
+  {
+   "run": 4234,
+   "ticked": [
+    "joker:j_stone"
+   ]
+  },
+  {
+   "run": 4270,
+   "ticked": [
+    "joker:j_onyx_agate"
+   ]
+  },
+  {
+   "run": 4277,
+   "ticked": [
+    "joker:j_lusty_joker",
+    "joker:j_photograph"
+   ]
+  },
+  {
+   "run": 4285,
+   "ticked": [
+    "joker:j_rough_gem"
+   ]
+  },
+  {
+   "run": 4293,
+   "ticked": [
+    "joker:j_popcorn"
+   ]
+  },
+  {
+   "run": 4296,
+   "ticked": [
+    "joker:j_hallucination",
+    "joker:j_rocket"
+   ]
+  },
+  {
+   "run": 4301,
+   "ticked": [
+    "joker:j_jolly",
+    "joker:j_loyalty_card"
+   ]
+  },
+  {
+   "run": 4311,
+   "ticked": [
+    "joker:j_ride_the_bus"
+   ]
+  },
+  {
+   "run": 4336,
+   "ticked": [
+    "joker:j_astronomer"
+   ]
+  },
+  {
+   "run": 4366,
+   "ticked": [
+    "joker:j_marble"
+   ]
+  },
+  {
+   "run": 4373,
+   "ticked": [
+    "joker:j_red_card"
+   ]
+  },
+  {
+   "run": 4383,
+   "ticked": [
+    "joker:j_mad"
+   ]
+  },
+  {
+   "run": 4401,
+   "ticked": [
+    "joker:j_lucky_cat",
+    "joker:j_obelisk"
+   ]
+  },
+  {
+   "run": 4420,
+   "ticked": [
+    "joker:j_clever"
+   ]
+  },
+  {
+   "run": 4428,
+   "ticked": [
+    "joker:j_drivers_license"
+   ]
+  },
+  {
+   "run": 4430,
+   "ticked": [
+    "joker:j_delayed_grat",
+    "joker:j_even_steven",
+    "joker:j_mr_bones"
+   ]
+  },
+  {
+   "run": 4442,
+   "ticked": [
+    "joker:j_splash"
+   ]
+  },
+  {
+   "run": 4477,
+   "ticked": [
+    "joker:j_shoot_the_moon"
+   ]
+  },
+  {
+   "run": 4484,
+   "ticked": [
+    "joker:j_cartomancer"
+   ]
+  },
+  {
+   "run": 4501,
+   "ticked": [
+    "joker:j_hanging_chad"
+   ]
+  },
+  {
+   "run": 4509,
+   "ticked": [
+    "joker:j_odd_todd"
+   ]
+  },
+  {
+   "run": 4525,
+   "ticked": [
+    "joker:j_certificate"
+   ]
+  },
+  {
+   "run": 4527,
+   "ticked": [
+    "joker:j_hologram"
+   ]
+  },
+  {
+   "run": 4529,
+   "ticked": [
+    "joker:j_joker"
+   ]
+  },
+  {
+   "run": 4540,
+   "ticked": [
+    "joker:j_to_the_moon"
+   ]
+  },
+  {
+   "run": 4598,
+   "ticked": [
+    "joker:j_gift"
+   ]
+  },
+  {
+   "run": 4616,
+   "ticked": [
+    "joker:j_cloud_9"
+   ]
+  },
+  {
+   "run": 4651,
+   "ticked": [
+    "joker:j_vampire"
+   ]
+  },
+  {
+   "run": 4657,
+   "ticked": [
+    "joker:j_ice_cream"
+   ]
+  },
+  {
+   "run": 4690,
+   "ticked": [
+    "joker:j_steel_joker"
+   ]
+  },
+  {
+   "run": 4739,
+   "ticked": [
+    "joker:j_seeing_double"
+   ]
+  },
+  {
+   "run": 4763,
+   "ticked": [
+    "deck:b_plasma"
+   ]
+  },
+  {
+   "run": 4805,
+   "ticked": [
+    "deck:b_yellow"
+   ]
+  },
+  {
+   "run": 4816,
+   "ticked": [
+    "deck:b_ghost"
+   ]
+  },
+  {
+   "run": 4851,
+   "ticked": [
+    "deck:b_anaglyph"
+   ]
+  },
+  {
+   "run": 4853,
+   "ticked": [
+    "deck:b_magic"
+   ]
+  },
+  {
+   "run": 4877,
+   "ticked": [
+    "deck:b_black"
+   ]
+  },
+  {
+   "run": 4889,
+   "ticked": [
+    "deck:b_zodiac"
+   ]
+  },
+  {
+   "run": 4908,
+   "ticked": [
+    "deck:b_painted"
+   ]
+  },
+  {
+   "run": 4935,
+   "ticked": [
+    "deck:b_red"
+   ]
+  }
+ ],
+ "bar": {
+  "collection": [
+   340,
+   340
+  ],
+  "deck_stakes": [
+   120,
+   120
+  ],
+  "joker_stickers": [
+   1200,
+   1200
+  ],
+  "challenges": [
+   20,
+   20
+  ],
+  "percent": 100.0
+ },
+ "boxes": 525,
+ "runs_to_525": 4935,
+ "header": {
+  "cplus3_log": "1.0",
+  "start": "fresh profile",
+  "game_build": "7d4896cbb715478c823bdaad99dbcfa8e4153f713c92d5407d05bb93a8c463ae",
+  "game_version": "1.0.1o-FULL",
+  "harness": "balatro-headless 8437844e1512d5e0f20d473d1c5032d590247b2d",
+  "replay_set": "ordered",
+  "agent": {
+   "name": "balatro-headless add7 (train/agent_main.py)",
+   "link": "https://github.com/bapbapbapbap/balatro-headless"
+  },
+  "hardware": "Intel(R) Core(TM) Ultra 9 285H, 16 logical CPUs, 13.6 GB RAM (Linux 6.6.87.2-microsoft-standard-WSL2)",
+  "workers": 1,
+  "attempts_on_machine": 1,
+  "sim_steps": 665164,
+  "wall_hours": 6.809,
+  "judged": true,
+  "judge": {
+   "commit": "8437844e1512d5e0f20d473d1c5032d590247b2d",
+   "game": "untouched",
+   "sandbox": "user namespaces (tools/sandbox.py): no network, own PID namespace, new root with read-only system, venv and agent files",
+   "agent_command": "python3 train/agent_main.py --weights ~/balatro-work/runs/v7xs-add7/best.pt --temp 0 --priced --challenge-weights c_jokerless_1=~/balatro-work/runs/v7xs-jokerless/best.pt",
+   "settings": {
+    "actions": "ordered-capped",
+    "enc": 4,
+    "offer_values": true,
+    "play_values": true,
+    "growth": "az-gold-a",
+    "sticker_input": false
+   },
+   "restarts": 0,
+   "started_utc": "2026-12-26T00:47:24Z",
+   "runs_limit": null,
+   "stopped": "C+++: all 525 boxes"
+  }
+ }
+}
