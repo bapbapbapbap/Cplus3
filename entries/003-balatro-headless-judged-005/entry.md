@@ -6,8 +6,8 @@ judged-005 is one attempt of chud's bot through the judge (balatro-headless `too
 machine. The judge deals every seed, the bot sees only the player view from inside the sandbox, and the judge writes the log. chud runs the judge
 and is also the entrant, so the attempt is self-judged.
 
-**It becomes ranked only when someone other than chud reruns the bot** through the newest listed judge release. That needs the weights to be public
-(section 7).
+**It becomes ranked only when someone other than chud reruns the bot** through the newest listed judge release. The weights are public, MIT
+([`add7-judged-005`](https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005), section 7), so anyone with the game can.
 
 | Field | Value |
 |---|---|
@@ -28,7 +28,8 @@ and is also the entrant, so the attempt is self-judged.
 | Workers | 1 |
 | Attempts on the machine | 1 |
 | Seeds | drawn by the judge, never sent to the agent |
-| Weights | to be released on balatro-headless's Releases page (section 7) |
+| Run limit | none: the attempt plays until all 525 boxes or the agent stops |
+| Weights | released, MIT: [`add7-judged-005`](https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005) (section 7) |
 
 **Log:** [`log.cplus3.jsonl.gz`](log.cplus3.jsonl.gz), the judge's log gzipped (859,283 bytes; 10,867,806 unzipped).
 SHA-256 of the unzipped log `9c316ac134a92ec405028fd9405ecb2029112e63a45c0cd16b6c9242e87a7a60`.
@@ -76,9 +77,10 @@ attempt's 665,164 sim steps equal its 665,164 moves; the judge counts every step
 
 | | |
 |---|---|
-| Release | [v0.2.0](https://github.com/namecallfilter/antezero/releases/tag/v0.2.0) |
-| Model file | `antezero-v0.2.0.pt`, SHA-256 `ea28506dc6a7016b73e0f921c5fe2f1b25caab34b9e13e49d9aced9d89ffaef8` (hashed from the file the recordings used, 2026-12-26) |
-| Simulator commit | `4fe07f771104a811ca8452efd4831b0dbf097e6e` (2026-11-27) for the Blue/Green/Yellow recording (its script checks out that commit); the 7-deck recording (`train/v7_teach7.sh`) used the same model file and the clone as it stood, its commit not pinned by the script |
+| Release | [v0.2.0](https://github.com/namecallfilter/antezero/releases/tag/v0.2.0) (tag at `426c6ba`, 2026-11-20) |
+| Model file | `antezero-v0.2.0.pt`, SHA-256 `ea28506dc6a7016b73e0f921c5fe2f1b25caab34b9e13e49d9aced9d89ffaef8`: the file the recordings used and the release's public download hash the same (both checked 2026-12-26) |
+| Simulator commit | `4fe07f771104a811ca8452efd4831b0dbf097e6e` (2026-11-27, after the tag: simulator fixes). The Blue/Green/Yellow recording's script checks out that commit; the 7-deck recording (`train/v7_teach7.sh`, 2026-12-05) used the clone as it stood, and the clone's HEAD is that commit (checked 2026-12-26) |
+| License | MIT, Copyright (c) 2026 namecallfilter |
 | How it played | greedy, no search, in its own simulator; every game replayed and labeled in balatro-headless's harness on the game's own code (`reproduce/antezero/teach_az.py`) |
 | Games | 18,000 at Gold on Blue, Green, Yellow (3,504 of 17,994 won as replayed); 42,000 at Gold on Magic, Red, Ghost, Checkered, Nebula, Plasma, Black (6,000 each) |
 | What was taken | its moves only; none of its code is in balatro-headless |
@@ -166,8 +168,8 @@ What would still differ on a rerun with judged-005's seeds is the clock (section
 
 ## 7. Weights
 
-To be released on [balatro-headless's Releases page](https://github.com/bapbapbapbap/balatro-headless/releases), exported by
-`train/export_weights.py` (network, vocabulary, architecture, settings and provenance; no optimizer, no training seeds, no local paths). They
+Released on balatro-headless's Releases page as [`add7-judged-005`](https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005), MIT, the tag at commit 8437844 (`cplus3-judge-v1.2`, the code
+they played with). Exported by `train/export_weights.py` (network, vocabulary, architecture, settings and provenance; no optimizer, no training seeds, no local paths). They
 play as the checkpoints of section 2 did (section 6). With them, anyone can rerun the bot through the judge, and the attempt can enter the
 ranked table.
 
