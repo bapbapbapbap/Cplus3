@@ -1,6 +1,6 @@
 # Entry 002: balatro-headless, add7 (attempt judged-004)
 
-**Table: self-judged (listed, not ranked). Status: stopped by chud in run 3,326 (3,325 runs logged, 378 boxes). Its judge release, `cplus3-judge-v1.1` played with `--fast`, has fault 2 ([JUDGES.md](../../JUDGES.md)); its log was not verified.** The next attempt, judged-005, plays on `cplus3-judge-v1.2`.
+**Table: self-judged (listed, not ranked). Status: stopped by chud in run 3,326 (3,325 runs logged, 378 boxes). Its judge release, `cplus3-judge-v1.1` played with `--fast`, has fault 2 ([JUDGES.md](../../JUDGES.md)); its log was not verified.** The next attempt, judged-005, is [entry 003](../003-balatro-headless-judged-005/entry.md).
 
 judged-004 is one attempt of chud's bot through the judge (balatro-headless `tools/cplus3_judge.py`), from a fresh profile, run alone on chud's
 machine. The judge deals every seed, the bot sees only the player view from inside the sandbox, and the judge writes the log. chud runs the judge
