@@ -116,8 +116,8 @@ collection 6.75 min, stickers 16.8 h; climb and locks run until done). In judged
 - Collection's turn (405 s) ran out at run 1,816 (412.6 s); the boxes left were ticked by sticker runs.
 
 So the order of runs, and with it the run count, can change with the machine's speed: on slower hardware a turn ends after fewer runs. Cplus3's
-SUBMIT asks entrants to budget search in sim steps, not seconds, for this reason; the bot's order doesn't yet. How much it moves the score is
-being measured (section 6).
+SUBMIT asks entrants to budget search in sim steps, not seconds, for this reason; the bot's order doesn't yet. How much it moves the score is not
+measured.
 
 ## 5. Inside the attempt
 
@@ -152,21 +152,23 @@ The other 2 of the 525 are on every fresh profile (`collect:b_red`, `collect:j_j
   open a pack 54,071; buy 43,464; reroll 37,316; move (reorder) 32,559; sell 26,413; use 18,067; redeem 4,836; skip pack 2,902; skip blind 150.
   Cash out and next round are almost always the only move offered; the other 550,298 are choices. Mean 134.8 moves a run, median 120, most 541.
 
-## 6. Open: does it reproduce?
+## 6. Do the release files play as judged-005 did?
 
-**Test running next (`cplus3-judge/rerun-005.sh` in chud's work folder):** the same agent at 8437844, playing the **release files** of section 7,
-through the same judge on the untouched game, alone on the same machine, given judged-005's own seeds run by run (`--test-seeds`, so its log is
-marked as a test and is not an attempt). A script compares the two logs run by run.
+Yes, shown without a replay (checked 2026-12-26 in the project chat, balatro-headless at 8437844):
+- Each release file (section 7) holds the same tensors (bit for bit), vocabulary and iteration as the checkpoint judged-005 played.
+- Their settings differ only in six local-path entries (`out`, `src`, `imitate`, `warm_start`, `spill_dir`, `mirror_dir`, replaced by
+  `train/export_weights.py`); none of them is read by the play path (`train/agent_main.py`, `train/rollout.py`, `tools/play_save.py`, the model,
+  the sim, `priced`, `goals`), and the agent sets `src` itself.
+- The agent loads a release file through `play_save.checkpoint`, which turns it into the same dictionary it reads from a training checkpoint.
+- J3 shows the agent makes the same moves through the judge as in one process; `verify` replays judged-005's log on the untouched game.
 
-Written before it runs (Claude's prediction): every run through 899 matches move for move, 90% (nothing before the first Gold turn reads the
-clock); the full logs match, 10% (judged-005's Gold turn crossed its limit 3.3 s after run 900 ended, so any drift of 0.2% in run times moves the
-step boundary). If they part, the rerun's runs to 525 says how far the clock moves the score on one machine. The result goes here.
+What would still differ on a rerun with judged-005's seeds is the clock (section 4), not the weights.
 
 ## 7. Weights
 
 To be released on [balatro-headless's Releases page](https://github.com/bapbapbapbap/balatro-headless/releases), exported by
-`train/export_weights.py` (network, vocabulary, architecture, settings and provenance; no optimizer, no training seeds, no local paths). Their
-tensors are bit-identical to the checkpoints of section 2. With them, anyone can rerun the bot through the judge, and the attempt can enter the
+`train/export_weights.py` (network, vocabulary, architecture, settings and provenance; no optimizer, no training seeds, no local paths). They
+play as the checkpoints of section 2 did (section 6). With them, anyone can rerun the bot through the judge, and the attempt can enter the
 ranked table.
 
 | File | SHA-256 |
