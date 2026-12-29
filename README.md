@@ -11,6 +11,9 @@ other entries are listed below the ranked table.
 
 **Start here: [TUTORIAL.md](TUTORIAL.md).** Run an example agent through the judge and verify its log, step by step.
 
+**To check a result yourself: [REPRODUCE.md](REPRODUCE.md).** From owning Balatro on Steam to `verify`'s verdict on entry 003, and a new
+attempt of the released bot through the judge, on a fresh Linux; every step a command with its expected output.
+
 - The rules: [SPEC.md](SPEC.md) (v1.0, frozen 2026-12-25).
 - The judge releases accepted: [JUDGES.md](JUDGES.md).
 - The 525 boxes: [boxes.txt](boxes.txt), generated from the game's source.
@@ -51,7 +54,8 @@ The score is the number of runs to 525. There are three tables (SPEC section 5):
 
 ## Verify a log
 
-You need your own Balatro 1.0.1o-FULL (Windows, Steam) and Linux or WSL2 with Python 3.12, git, a C compiler and curl.
+You need your own Balatro 1.0.1o-FULL (Windows, Steam) and Linux or WSL2 with Python 3.12 (and its headers and venv), git, a C compiler and curl.
+Every step, from getting 1.0.1o from Steam to the verdict, is in [REPRODUCE.md](REPRODUCE.md).
 
 1. **Get the game's source from your copy.** `Balatro.exe` is the LÖVE runtime with the game's zip appended. Unzip everything but `resources/`
    into a folder. balatro-headless's `tools/bundle_balatro.ps1` does this on Windows and reads only. The folder holds `main.lua`, `game.lua`,
