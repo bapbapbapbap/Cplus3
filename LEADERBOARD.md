@@ -27,4 +27,4 @@ The entrant's own log. `verify` proves the moves were legal and the bar is full,
 
 | Entry | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine | Status |
 |---|---|---|---|---|---|---|
-| [001: balatro-headless, add7 (fresh-003)](entries/001-balatro-headless-fresh-003/entry.md) | 7,365 | 525 | not recorded | 2.92 | Intel Core Ultra 9 285H (16 threads); 9 attempts | **pre-audit**: played before the judge and before the fairness fixes; pending its untouched proof |
+| [001: balatro-headless, add7 (fresh-003)](entries/001-balatro-headless-fresh-003/entry.md) | 7,365 | 525 | not recorded | 2.92 | Intel Core Ultra 9 285H (16 threads); 9 attempts | **pre-audit**: played before the judge and before the fairness fixes; its run list replayed untouched (0 mismatches, bar 100%), the log not yet through `verify` |
