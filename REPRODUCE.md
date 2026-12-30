@@ -30,8 +30,11 @@ curl -fsSL https://claude.ai/install.sh | bash
 Start it (`claude`; open a new shell first if the command isn't found) and give it this one line:
 
 ```
-Walk https://raw.githubusercontent.com/bapbapbapbap/Cplus3/main/REPRODUCE.md for me, from section 4, following its section "For an agent".
+Download https://raw.githubusercontent.com/bapbapbapbap/Cplus3/main/REPRODUCE.md into ~/repro with curl and walk that local file for me, from section 4, following its section "For an agent". Never read the page through a web-fetch tool.
 ```
+
+The agent must read this page from a local copy fetched with `curl`, never through a web-fetch tool: some agents' web fetch passes a page
+through a summarizing model, which can drop or change a command or a number.
 
 Run the agent in the fresh Linux, not on a machine that already holds your setup: an agent that knows your machine can fill a gap this page
 leaves, and then the gap isn't found.
@@ -40,8 +43,9 @@ leaves, and then the gap isn't found.
 
 You are walking this page for a person. The point is to find out whether the page alone gets them to the result.
 
-1. **Run only the commands on this page, exactly as written, in order,** in a bash shell on this Linux. Don't read the repositories or the web
-   to fill in anything the page doesn't say.
+1. **Read this page only from a local copy fetched with `curl`** (`curl -fsSL -o ~/repro/REPRODUCE.md <the page's raw URL>`), never through a
+   web-fetch tool, which may summarize it. **Run only the commands on this page, exactly as written, in order,** in a bash shell on this
+   Linux. Don't read the repositories or the web to fill in anything the page doesn't say.
 2. **After each command, compare its output with what the page says it prints.** The same: go on. Different, or an error: **stop**. Don't
    work around it, retry it another way or fix it. Tell the person the section, the command, its output and what the page expected: that is a
    bug in this page.
