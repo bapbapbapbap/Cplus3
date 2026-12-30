@@ -19,6 +19,41 @@ then it is a rerun.
 
 Times below were measured on the author's laptop (Intel Core Ultra 9 285H, WSL2, Ubuntu 24.04) on 2026-12-29, unless marked "not timed".
 
+## Let an agent walk it for you
+
+You do sections 2 and 3 (Steam, and a Linux to work in). Then install a coding agent **inside that Linux**, for example Claude Code:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Start it (`claude`; open a new shell first if the command isn't found) and give it this one line:
+
+```
+Walk https://raw.githubusercontent.com/bapbapbapbap/Cplus3/main/REPRODUCE.md for me, from section 4, following its section "For an agent".
+```
+
+Run the agent in the fresh Linux, not on a machine that already holds your setup: an agent that knows your machine can fill a gap this page
+leaves, and then the gap isn't found.
+
+### For an agent
+
+You are walking this page for a person. The point is to find out whether the page alone gets them to the result.
+
+1. **Run only the commands on this page, exactly as written, in order,** in a bash shell on this Linux. Don't read the repositories or the web
+   to fill in anything the page doesn't say.
+2. **After each command, compare its output with what the page says it prints.** The same: go on. Different, or an error: **stop**. Don't
+   work around it, retry it another way or fix it. Tell the person the section, the command, its output and what the page expected: that is a
+   bug in this page.
+3. **Ask the person** for what only they can do: anything in Steam or Windows (section 2), the sudo password, and whether to start L2 after L1.
+4. **Keep a log.** Append every command and its full output to `~/repro/walk.log`, or the file the person names.
+5. **Long steps** (anything this page says takes over 5 minutes: L1's full replay, L2's attempt and its `verify`): run them in the background
+   with their output to a file, tell the person what is running and the time the page gives, and check on them when the person asks.
+   L1 and L2 can run side by side (one core each).
+6. **Never upload, share or commit `game/` or `Balatro.exe`.** They are the person's copy of the game.
+7. **At the end, report:** each section, passed or where it stopped; the `L1 PASS` or `L1 FAIL` line; L2's last `judge.log` line and its
+   `verify` line; the times measured; and every difference from this page, even ones that didn't stop you.
+
 ## 1. What you need
 
 | | |
