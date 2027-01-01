@@ -1,18 +1,21 @@
 # Cplus3
 
-> The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's own profile bar, in one attempt played by a judge that owns the game and deals the seeds, while the agent sees only what a player sees. The judge's log replays on the game's own code. Contains none of the game; you verify against your own copy.
+> The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's profile bar, in one attempt. A judge owns the game and deals the seeds, the agent sees only what a player sees, and the judge's log replays on the game's own code. Contains none of the game; you verify against your own copy.
 
-Read in this order; each file is short:
+- Rules v1.0, frozen 2026-12-25 (Zenodo, all versions: 10.5281/zenodo.25642114).
+- Status (checked 2027-01-01): no ranked entry yet, since nothing has been rerun by someone other than its author. Entry 003 (judged-005) is self-judged and verified: 4,935 runs.
 
-- [SPEC.md](SPEC.md): the rules (v1.0, frozen 2026-12-25): what C+++ is, the score (runs in one attempt), what a run is, seeds, the judge, when an attempt ends, the three tables (ranked reruns, self-judged, logged), what each proves.
-- [JUDGES.md](JUDGES.md) and [judges.txt](judges.txt): the judge releases accepted, with each one's known faults.
-- [boxes.txt](boxes.txt): the 525 boxes, one per line, `<part>:<game key>`; generated from the game's source, never edited by hand.
-- [TUTORIAL.md](TUTORIAL.md) and [examples/](examples/): start here to enter. A random agent (`random_agent.py`) and a one-move search agent (`search_agent.py`), Python standard library only, run through the judge and verified step by step; the protocol by a real transcript; what an agent sees and may do.
-- [REPRODUCE.md](REPRODUCE.md): from owning Balatro on Steam to a verified result, every step a command with its expected output: getting 1.0.1o (Steam's depot download), the game's source and build hash on Linux, a fresh Ubuntu 24.04 or WSL distro, L1 (verify entry 003), L2 (the released bot through the judge), L3 (a pointer to training), and what is public. An agent asked to walk it for a person reads it from a local copy fetched with curl, never through a web-fetch tool, and follows its section "For an agent": run each command as written, compare with the expected output, stop at the first difference and report it.
-- [SUBMIT.md](SUBMIT.md): the three ways to enter (rerun, self-judged, logged), getting the game's source from your copy, the build hash, verifying, the pull request.
-- [LEADERBOARD.md](LEADERBOARD.md): the three tables; [entries/](entries/): one folder per entry (`entry.md`, the log, `verify.json`).
-- [verify](verify): replays a log, a wrapper around balatro-headless's `tools/cplus3_verify.py` at the judge release the log's header names.
-- The judge, its agent protocol and its sandbox live in balatro-headless: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md
-- The log format: https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md
+## Start here
 
-Status (2026-12-26): v1.0, frozen, public. No ranked entry yet: nothing has been rerun by someone other than its author. Entry 001 (balatro-headless, fresh-003) is logged, pre-audit. Entry 002 (judged-004, the same bot through the judge) is self-judged and stopped. Entry 003 (judged-005, the same bot through judge v1.2) is self-judged: 4,935 runs to 525, verified.
+- [SPEC.md](SPEC.md): the rules, the score, the three tables.
+- [TUTORIAL.md](TUTORIAL.md) and [examples/](examples/): enter with a random or one-move search agent.
+- [SUBMIT.md](SUBMIT.md): the three ways to enter.
+- [LEADERBOARD.md](LEADERBOARD.md) and [entries/](entries/): the tables, one folder per entry.
+- [REPRODUCE.md](REPRODUCE.md): from owning Balatro on Steam to a verified result. An agent walking it reads a local curl copy and follows its "For an agent" section.
+
+## Reference
+
+- [boxes.txt](boxes.txt): the 525 boxes, generated from the game's source.
+- [JUDGES.md](JUDGES.md) and [judges.txt](judges.txt): accepted judge releases and their known faults.
+- [verify](verify): replays a log at the judge release its header names.
+- [The judge](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-judge.md) and [the log format](https://github.com/bapbapbapbap/balatro-headless/blob/main/docs/cplus3-log.md), in balatro-headless.
