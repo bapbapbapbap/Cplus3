@@ -30,7 +30,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 Start it (`claude`; open a new shell first if the command isn't found) and give it this one line:
 
 ```
-Download https://raw.githubusercontent.com/bapbapbapbap/Cplus3/main/REPRODUCE.md into ~/repro with curl and walk that local file for me, from section 4, following its section "For an agent". Never read the page through a web-fetch tool.
+Download https://raw.githubusercontent.com/bapbapbapbap/Cplus3/main/REPRODUCE.md into ~/repro with curl and walk that local file for me, from the check at the end of section 3, following its section "For an agent". Never read the page through a web-fetch tool.
 ```
 
 The agent must read this page from a local copy fetched with `curl`, never through a web-fetch tool: some agents' web fetch passes a page
@@ -50,6 +50,7 @@ You are walking this page for a person. The point is to find out whether the pag
    work around it, retry it another way or fix it. Tell the person the section, the command, its output and what the page expected: that is a
    bug in this page.
 3. **Ask the person** for what only they can do: anything in Steam or Windows (section 2), the sudo password, and whether to start L2 after L1.
+   If the check at the end of section 3 fails, stop: it is the person's part (section 3), not a bug in section 4 or 5.
 4. **Keep a log.** Append every command and its full output to `~/repro/walk.log`, or the file the person names.
 5. **Long steps** (anything this page says takes over 5 minutes: L1's full replay, L2's attempt and its `verify`): run them in the background
    with their output to a file, tell the person what is running and the time the page gives, and check on them when the person asks.
@@ -101,6 +102,8 @@ It should print `0D75FE164ACCF3312734D4B37AC98788DD15F0B8E4F9BB8B7F90C4E59DE93F4
 This needs a Steam account that owns Balatro. If the console refuses the manifest, or the hash differs, the pinned build isn't reachable this
 way; say so in an issue.
 
+Not walked yet: the author's installed copy passed the first check, so this branch has never been run. If it fails, say so in an issue.
+
 ## 3. A Linux
 
 **On Windows: a new WSL distro** (PowerShell; WSL 2.6 or later):
@@ -135,6 +138,15 @@ Every command from here on runs in one folder:
 ```bash
 mkdir -p ~/repro && cd ~/repro
 ```
+
+**Check:**
+
+```bash
+python3 --version
+dpkg-query -W -f='${Status}\n' build-essential git curl python3-dev python3-venv | grep -c "install ok installed"
+```
+
+prints `Python 3.12.` and a patch number, then `5`.
 
 ## 4. The game's source, and its build hash
 
