@@ -10,7 +10,7 @@ An attempt of a public agent, run through the newest listed judge release by som
 | # | Entry | Ran it | Runs to 525 | Boxes | Sim steps | Wall hours | Hardware, attempts on the machine |
 |---|---|---|---|---|---|---|---|
 
-**None yet (2026-12-25).** No agent has been rerun by someone other than its author.
+**None yet (checked 2027-01-01).** No agent has been rerun by someone other than its author.
 
 ## Self-judged attempts (listed, not ranked)
 
