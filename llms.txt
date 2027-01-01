@@ -2,8 +2,8 @@
 
 > The C+++ benchmark for Balatro 1.0.1o: the fewest runs for a solver to take a fresh profile to all 525 boxes of the game's profile bar, in one attempt. A judge owns the game and deals the seeds, the agent sees only what a player sees, and the judge's log replays on the game's own code. Contains none of the game; you verify against your own copy.
 
-- Rules v1.0, frozen 2026-12-25 (Zenodo, all versions: 10.5281/zenodo.25642114).
-- Status (checked 2027-01-01): no ranked entry yet, since nothing has been rerun by someone other than its author. Entry 003 (judged-005) is self-judged and verified: 4,935 runs.
+- Rules v1.0, frozen 2026-12-25 ([SPEC.md](SPEC.md); as frozen: [doi:10.5281/zenodo.25642115](https://doi.org/10.5281/zenodo.25642115)).
+- Status (checked 2027-01-01): no ranked entry yet, since nothing has been rerun by someone other than its author. Entry 003 (judged-005) is self-judged and verified: 4,935 runs ([LEADERBOARD.md](LEADERBOARD.md)).
 
 ## Start here
 
