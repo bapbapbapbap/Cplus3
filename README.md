@@ -6,7 +6,7 @@
 collection, every deck at Gold Stake, a Gold sticker on every joker, every challenge). A judge plays the attempt: it owns the game and deals the
 seeds, and the solver sees only what a player sees. The judge's log replays on the game's own code.
 
-**No entry is ranked yet.** Ranked means someone other than the solver's author ran it through the judge, and nobody has (2026-12-25). The
+**No entry is ranked yet.** Ranked means someone other than the solver's author ran it through the judge, and nobody has (checked 2027-01-01). The
 other entries are listed below the ranked table.
 
 **Start here: [TUTORIAL.md](TUTORIAL.md).** Run an example agent through the judge and verify its log, step by step.
