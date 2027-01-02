@@ -113,4 +113,7 @@ Start with [`llms.txt`](llms.txt). The repository is laid out for a language mod
 ## Credits
 
 Made by Jacob Hadjiyanis ([bapbapbapbap](https://github.com/bapbapbapbap), ORCID [0009-0003-3482-9888](https://orcid.org/0009-0003-3482-9888)) with Claude (Anthropic), which wrote the text and the code. MIT license.
+`verify` and the judge run the game's own code through [balatro-headless](https://github.com/bapbapbapbap/balatro-headless)'s harness,
+which is built on [lupa](https://github.com/scoder/lupa) (Stefan Behnel, MIT) and [LuaJIT](https://luajit.org) 2.0.5 (Mike Pall, MIT; it includes
+Lua 5.1 code, Lua.org/PUC-Rio, MIT). Balatro is LocalThunk's and Playstack's; it is read from your own copy and none of it is here.
 Cite all versions: [doi:10.5281/zenodo.25642114](https://doi.org/10.5281/zenodo.25642114). The rules as frozen at v1.0: [doi:10.5281/zenodo.25642115](https://doi.org/10.5281/zenodo.25642115) (release v1.0.1).
