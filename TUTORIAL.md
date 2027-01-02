@@ -39,7 +39,7 @@ The judge is balatro-headless's `tools/cplus3_judge.py`, at the newest release i
     bash harness/build_lupa_luajit.sh
     python3 tools/sandbox.py --check
 
-- The pins and the build are the ones [`verify`](verify) uses.
+- The pins and the build are the ones [`verify`](verify) uses. The build downloads LuaJIT 2.0.5 (Mike Pall, MIT) and lupa 2.8 (Stefan Behnel, MIT) from their own sources; neither is in these repositories.
 - The build takes under a minute and ends with `LuaJIT 2.0.5`.
 - The check must print `'userns': True`. The judge's sandbox needs unprivileged user namespaces:
 
