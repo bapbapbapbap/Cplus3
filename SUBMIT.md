@@ -1,6 +1,7 @@
 # Submitting an entry
 
-There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranked.
+There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranked. A network, rather than a whole agent, enters through the
+Networks board (SPEC section 7; below).
 
 | | Who plays the attempt | You submit |
 |---|---|---|
@@ -51,15 +52,121 @@ There are three ways in ([SPEC.md](SPEC.md), section 5). Only the first is ranke
    For 1.0.1o-FULL it is `7d4896cbb715478c823bdaad99dbcfa8e4153f713c92d5407d05bb93a8c463ae`. If yours differs, your files aren't the pinned
    build.
 
+## Networks board (SPEC section 7)
+
+A network is played by the reference agent, not by its own code. You need no agent of your own.
+
+1. **The network must be public and openly licensed** (SPEC section 7): a file anyone can download, its license an OSI-approved or Open Definition
+   conformant SPDX identifier. Say which slot it takes: `main`, `challenge:<id>` or `finish`.
+2. **Ask for a row:** open an issue with the file's link, its SHA-256, its license and its slot. The maintainer, or anyone, runs it.
+3. **The runner plays one attempt** at the newest reference version in [REFERENCE.md](REFERENCE.md):
+   - `agent.toml`: the version's config, [`references/<version>.toml`](references/), with only its slots' networks changed (each file's path, SHA-256 and kind);
+   - balatro-headless checked out at the version's commit, unchanged, and the judge at the version's judge release;
+   - the command REFERENCE.md gives, run limit none:
+
+         python3 train/agent_main.py --agent <agent.toml> --commit <the version's commit> --network <file> [--network <file>]...
+
+     Each network file is named on the command line because the judge shows the sandboxed agent only the files its command names; the agent refuses to start unless
+     those are exactly the files `agent.toml` names, with its SHA-256s.
+4. **The runner files the entry** as below, with `agent.toml` in the folder, the `[agent]` table's `reference` set to the version, every network
+   in `[[networks]]`, and their own name in `ran_by`. Every attempt started is filed, a stopped one too (SPEC section 7).
+
+An entry on the Networks board also appears in its table of SPEC section 5: self-judged when the agent's author ran it, ranked when someone else did.
+
 ## The pull request (every tier)
 
 Add a folder `entries/<NNN>-<name>/` with these files:
 
+- `entry.toml`: the machine-readable fields (below).
 - `entry.md`: the agent, a link to it, how it plays, the tier, who ran the attempt, the header fields and, for self-judged, the attempts played.
-  Copy the layout of [entry 001](entries/001-balatro-headless-fresh-003/entry.md).
+  Copy the layout of [entry 003](entries/003-balatro-headless-judged-005/entry.md).
 - The log, gzipped: `log.cplus3.jsonl.gz`.
 - `verify.json`.
+- On the Networks board: `agent.toml`, the config the agent played (SPEC section 7); optional, `statement.md`, the network's authors' statement.
 
-Add the entry's row to its table in [LEADERBOARD.md](LEADERBOARD.md).
+Then run, in this repository:
+
+    python3 tools/entries.py check     # every entry against the schema, its log header, verify.json and, on the Networks board, agent.toml
+    python3 tools/entries.py build     # rewrites LEADERBOARD.md from entries/
+
+Commit LEADERBOARD.md as `build` wrote it; never edit it by hand. The pull request's check runs `check` and `build --check`. Both read only this
+repository (Python 3.11 or newer, nothing to install).
 
 No contact and no ports are needed for a self-judged or logged entry. A reviewer can run the same `verify` on the same log.
+
+## entry.toml
+
+TOML, schema `cplus3-entry-1`, read with Python's own `tomllib`. A field that wasn't recorded is the string `"not recorded"`, never an estimate. A
+field that doesn't apply is `"none"`. **Where the log header or `verify.json` states a field, the entry must say the same** (the column on the
+right); `check` compares them.
+
+| Field | Type | What | Must equal |
+|---|---|---|---|
+| `schema` | string | `"cplus3-entry-1"` | |
+| `number` | integer | the folder's `NNN` | the folder name |
+| `title` | string | the row's name, e.g. `"balatro-headless, add7 (judged-005)"` | |
+| `table` | `"rerun"`, `"self-judged"` or `"logged"` | SPEC section 5 | `"logged"` exactly when the header's `judged` isn't `true` |
+| `status` | `"verified"`, `"unverified"`, `"stopped"`, `"pre-audit"`, `"playing"` or `"void"` | `"verified"` needs `verify.json` with `valid: true` | |
+| `status_note` | string | shown beside the status on the board | |
+| **`[attempt]`** | | | |
+| `name` | string | the attempt's name | |
+| `ran_by` | string | who ran the judge (or played, for a logged attempt) | |
+| `submitted_by_network_authors` | boolean | did the networks' authors submit this attempt (the board prints it) | |
+| `ran_by_network_authors` | boolean | did the networks' authors run it; on the Networks board such a row isn't ordered (SPEC section 7) | |
+| `attempts_played` | integer or `"not recorded"` | for self-judged: attempts the entrant played in all, this one included | |
+| `attempts_note` | string | optional, shown with it | |
+| `judge_release` | tag or `"none"` | a line of [judges.txt](judges.txt) | header `judge.commit` is that line's commit |
+| `judge_commit` | 40-hex or `"none"` | | header `judge.commit`; `verify.json` `verifier.harness_commit` |
+| `game_build` | 64-hex | the build hash | header `game_build`; `verify.json` `game_build` |
+| `runs_limit` | integer or `"none"` | | header `judge.runs_limit` (`null` is `"none"`) |
+| `restarts` | integer or `"not recorded"` | | header `judge.restarts` |
+| **`[result]`** | | | |
+| `runs` | integer | runs in the log | the log's run lines; `verify.json` `runs` |
+| `runs_to_525` | integer or `"not reached"` | the score | `verify.json` `runs_to_525` |
+| `boxes` | integer | boxes ticked at the end | `verify.json` `boxes` |
+| `sim_steps` | integer or `"not recorded"` | | header `sim_steps` |
+| `wall_hours` | number or `"not recorded"` | | header `wall_hours` |
+| `hardware` | string | | header `hardware` |
+| `workers` | integer or `"not recorded"` | | header `workers` |
+| `attempts_on_machine` | integer or `"not recorded"` | | header `attempts_on_machine` |
+| **`[agent]`** | | | |
+| `name`, `link` | strings | | header `agent.name`, `agent.link` |
+| `commit` | 40-hex or `"not recorded"` | the agent's code | on the Networks board: the commit in header `agent.link` |
+| `command` | string | the start command | header `judge.agent_command` |
+| `file` | `"agent.toml"` or `"none"` | its config file, in the entry folder | on the Networks board: `"agent.toml"` |
+| `file_sha256` | 64-hex or `"none"` | | the file; on the Networks board, also the hash at the end of header `agent.name` |
+| `reference` | version or `"none"` | a `[[version]]` of [references.toml](references.toml); puts the entry on the Networks board | `commit` is the version's or one of its `same_moves`; `judge_release` is the version's; `agent.toml` is the version's config but for the networks |
+| **`[[networks]]`** | one table per slot | | on the Networks board: the slots and SHA-256s `agent.toml` names |
+| `slot` | `"main"`, `"challenge:<id>"` or `"finish"` | | |
+| `name` | string | | |
+| `sha256` | 64-hex | the file played | |
+| `public_sha256` | 64-hex | optional: the public file, when the file played was a private copy of it | |
+| `public_evidence` | string | with `public_sha256`: what shows the two hold the same network | |
+| `source` | URL | where anyone gets the public file | |
+| `license` | SPDX identifier | on the Networks board: OSI-approved or Open Definition conformant | |
+| `authors` | string | | |
+| **`[files]`** | | | |
+| `log` | file name or `"none"` | the gzipped log in the folder | |
+| `log_sha256` | 64-hex or `"none"` | SHA-256 of the unzipped log, also when the log is kept elsewhere | the file, when it is in the folder |
+| `verify` | file name or `"none"` | | its `header` is the log's header |
+
+Entry 003's [`entry.toml`](entries/003-balatro-headless-judged-005/entry.toml) is a complete example.
+
+## agent.toml (the Networks board)
+
+The reference agent's config, format `cplus3-agent-1` (SPEC section 7). An attempt's `agent.toml` is its version's file
+([`references/`](references/)) with only the `[[network]]` tables changed:
+
+    format = "cplus3-agent-1"
+
+    [settings]                 # every setting the agent takes, as the version fixed it
+    temp = 0.0
+    priced = true
+
+    [[network]]
+    slot = "main"              # main, challenge:<id> or finish
+    kind = "antezero-run95"    # how the agent loads the file
+    path = "~/balatro-work/antezero/run95/last.pt"
+    sha256 = "06e896f762abe94dcbf8bad85b7185d5c6fdf93925c8b97548a7b44f7dd269a8"
+
+The `[settings]` keys are balatro-headless's (`train/agent_main.py`); Cplus3 compares them, it doesn't read them.

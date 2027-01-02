@@ -14,12 +14,13 @@ other entries are listed below the ranked table.
 **To check a result yourself: [REPRODUCE.md](REPRODUCE.md).** From owning Balatro on Steam to `verify`'s verdict on entry 003, and a new
 attempt of the released bot through the judge, on a fresh Linux; every step a command with its expected output.
 
-- The rules: [SPEC.md](SPEC.md) (v1.0, frozen 2026-12-25).
+- The rules: [SPEC.md](SPEC.md) (v1.1: v1.0 of 2026-12-25 plus the Networks board and machine-readable entries).
 - The judge releases accepted: [JUDGES.md](JUDGES.md).
 - The 525 boxes: [boxes.txt](boxes.txt), generated from the game's source.
 - How to submit: [SUBMIT.md](SUBMIT.md).
-- The leaderboard: [LEADERBOARD.md](LEADERBOARD.md), in three tables.
-- The entries: [entries/](entries/), one folder each.
+- The leaderboard: [LEADERBOARD.md](LEADERBOARD.md): three tables of agents, then the Networks board, where every network plays in one pinned
+  reference agent ([REFERENCE.md](REFERENCE.md)). It is built from the entries by `tools/entries.py`, which also checks each entry against its log.
+- The entries: [entries/](entries/), one folder each, its fields in `entry.toml`.
 
 Balatro was created by LocalThunk and is published by Playstack. This repository contains none of the game. You verify against your own copy.
 

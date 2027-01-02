@@ -1,0 +1,64 @@
+# Cplus3 entry (schema cplus3-entry-1: SUBMIT.md, "entry.toml"). The log isn't in this repository yet, so nothing here is checked against it;
+# the fields below are its header's (balatro-headless tools/cplus3_log.py output, SHA-256 79b3407a...).
+schema = "cplus3-entry-1"
+number = 1
+title = "balatro-headless, add7 (fresh-003)"
+table = "logged"
+status = "pre-audit"
+status_note = "played before the judge and before the fairness fixes; its run list replayed untouched (0 mismatches, bar 100%), the log not yet through `verify`"
+
+[attempt]
+name = "fresh-003"
+ran_by = "chud"
+submitted_by_network_authors = true
+ran_by_network_authors = true
+attempts_played = "not recorded"
+judge_release = "none"
+judge_commit = "none"
+game_build = "7d4896cbb715478c823bdaad99dbcfa8e4153f713c92d5407d05bb93a8c463ae"
+runs_limit = "none"
+restarts = "not recorded"
+
+[result]
+runs = 7365
+runs_to_525 = 7365
+boxes = 525
+sim_steps = "not recorded"
+wall_hours = 2.919
+hardware = "Intel Core Ultra 9 285H (16 threads), 24 GB (WSL capped at 14 GB), no GPU used in play"
+workers = 1
+attempts_on_machine = 9
+
+[agent]
+name = "balatro-headless add7 (fresh-003)"
+link = "https://github.com/bapbapbapbap/balatro-headless"
+commit = "e5bcd9cad2f7a46d1e2a3d3132b884c972a8cbca"
+command = "tools/play_save.py --priced --gold-steer, v7xs-jokerless for c_jokerless_1 (the run list records it; a logged attempt's header has no command)"
+file = "none"
+file_sha256 = "none"
+reference = "none"
+
+[[networks]]
+slot = "main"
+name = "add7"
+sha256 = "4c40e3dca85404a103752d263ab74a28e48756f13a4c4075c87912931af98cbd"
+public_sha256 = "5729e0a97c91ce6ea15054bf261937e914a108540d75be305b47e39784073464"
+public_evidence = "entry 003's entry.md, section 6; the checkpoint at runs/v7xs-add7/best.pt is unchanged since its run ended (2026-12-13)"
+source = "https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005"
+license = "MIT"
+authors = "Jacob Hadjiyanis (balatro-headless), a student of AnteZero v0.2.0 (namecallfilter, MIT)"
+
+[[networks]]
+slot = "challenge:c_jokerless_1"
+name = "v7xs-jokerless"
+sha256 = "4486086295468f1a680350503e3623bb05debc4545a9913bd8edb19d1c42817f"
+public_sha256 = "c8cfc8326c102ad5bb075a5aa699ed3c6c44e02d27976bbe3c9b8d9fb1b74542"
+public_evidence = "entry 003's entry.md, section 6"
+source = "https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005"
+license = "MIT"
+authors = "Jacob Hadjiyanis (balatro-headless)"
+
+[files]
+log = "none"
+log_sha256 = "79b3407a04fec16fc0f790a3af71067e3f714e3d96702ccb82aea950faeed527"
+verify = "none"

@@ -1,0 +1,17 @@
+# SPEC.md section 8: every entry checked against its own log and verify.json, and LEADERBOARD.md as tools/entries.py build writes it.
+name: entries
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/entries.py check
+      - run: python3 tools/entries.py build --check
+      - run: python3 tests/entries_check.py

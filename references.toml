@@ -1,0 +1,39 @@
+# Reference versions of the Networks board (SPEC.md, section 7), oldest first. Read by tools/entries.py; REFERENCE.md says the same in words.
+# A version is a balatro-headless tag, its commit and one judge release. Its config, references/<name>.toml, is the tag's agents/ file copied byte for
+# byte; an attempt's agent.toml may differ from it only in its slots' networks (each file's path, SHA-256 and kind).
+
+[[version]]
+name = "cplus3-ref-v1"
+commit = "pending"                  # the commit of balatro-headless tag cplus3-ref-v1, filled in when chud tags it (the networks-board task)
+judge_release = "cplus3-judge-v1.2"
+config = "references/cplus3-ref-v1.toml"
+config_sha256 = "pending"           # of agents/judged-006.toml at the tag
+command = "python3 train/agent_main.py --agent <agent.toml> --commit <commit> --network <file> [--network <file>]..."   # one --network per network file: the judge shows the agent only the files its command names
+reference_network = "add7 + v7xs-jokerless"
+what = "judged-006's agent (0fb9266, the order's turns counted in games), with the reweight task's loader and config file and the agent's name in the log header added; nothing that chooses a move changed"
+
+[[version.same_moves]]
+commit = "0fb92667a668ee1164ea4b297255ef7b91f6afae"
+what = "judged-006's agent, started with flags instead of a config file; its log doesn't name a config"
+command = "pending"                 # judged-006's header judge.agent_command, read from its log
+evidence = "pending"                # balatro-headless: judged-006's first 50 runs play the same moves from agents/judged-006.toml at the tag (the reweight check, rerun at the tag)
+
+# The reference network's own finished attempts, with the code each ran (SPEC section 7, "What the board orders"). The board orders no row whose
+# runs fall from the fewest to the most of these. Older code is listed because no spread was measured on v1's; v1's own attempts are added as filed.
+# The overnight saves' counts are "runs less give-ups", as the record computes them (balatro-headless tools/turns_in_games.py, section 3): v1 gives
+# nothing up at the deal, and those saves did.
+[[version.spread]]
+attempt = "judged-005"
+runs = 4935
+code = "8437844 (cplus3-judge-v1.2's agent, turns in wall seconds), through the judge"
+entry = 3
+
+[[version.spread]]
+attempt = "L2, the clean-room rerun of the released weights"
+runs = 5053
+code = "8437844, through the judge"
+
+[[version.spread]]
+attempt = "the overnight saves of 2026-12-24/25, the 15 that finished"
+runs = [3601, 4752, 4764, 4786, 4955, 5171, 6630, 7179, 8409, 8430, 8695, 14198, 15476, 16840, 17064]
+code = "e5bcd9c (turns in wall seconds, give-ups at the deal), the save script, unjudged; runs less give-ups"

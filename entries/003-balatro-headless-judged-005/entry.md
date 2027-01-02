@@ -33,6 +33,7 @@ and is also the entrant, so the attempt is self-judged.
 
 **Log:** [`log.cplus3.jsonl.gz`](log.cplus3.jsonl.gz), the judge's log gzipped (859,283 bytes; 10,867,806 unzipped).
 SHA-256 of the unzipped log `9c316ac134a92ec405028fd9405ecb2029112e63a45c0cd16b6c9242e87a7a60`.
+Machine-readable fields: [`entry.toml`](entry.toml).
 
 **[`verify.json`](verify.json):** balatro-headless `tools/cplus3_verify.py` at `cplus3-judge-v1.2` on the untouched game, the replay `verify` runs.
 Valid, first mismatch none, 4,935 runs, runs to 525 4,935, bar 100.0.
