@@ -74,7 +74,8 @@ balatro-headless's `tests/cplus3_judge_check.py` J4. Runs vary in length, so mov
   (the average round reached) on fixed seeds. It runs on BalatroBot, an HTTP API into the real game.
 - **AnteZero** ([namecallfilter/antezero](https://github.com/namecallfilter/antezero)): a PPO policy on a Rust reimplementation of the game. It
   reports about 12% wins at Gold Stake over all 15 decks.
-- **Barlo** ([nickzltk/barlo](https://huggingface.co/nickzltk/barlo)): a Balatro bot.
+- **Barlo** ([nickzltk/barlo](https://huggingface.co/nickzltk/barlo)): a fine-tune of an AnteZero checkpoint, played in AnteZero's simulator.
+  Its model card reports 27% wins at Gold Stake over the 15 decks, on 30 seeds a deck.
 - **Periasami et al.** ([doi:10.48550/arXiv.2610.39049](https://doi.org/10.48550/arXiv.2610.39049)): a paper on reinforcement learning for
   Balatro.
 - **Attol8's bot** ([Attol8/balatro-ai](https://github.com/Attol8/balatro-ai)): a language model with exact scoring tools. It won Black Deck at
