@@ -133,6 +133,9 @@ sudo apt update && sudo apt install -y build-essential git curl python3-dev pyth
 `build-essential` and `python3-dev` build LuaJIT 2.0.5 and lupa against it (`verify` and the judge both need them); `python3-venv` makes their
 Python environments. Not timed.
 
+LuaJIT 2.0.5 (Mike Pall, MIT; it includes Lua 5.1 code, Lua.org/PUC-Rio, MIT) and lupa 2.8 (Stefan Behnel, MIT) are in neither repository:
+the build downloads them from their own sources (LuaJIT's git at `0bf80b07`, lupa from PyPI) and compiles them on your machine.
+
 Every command from here on runs in one folder:
 
 ```bash
