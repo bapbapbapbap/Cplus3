@@ -1,0 +1,64 @@
+# Cplus3 entry (schema cplus3-entry-1: SUBMIT.md, "entry.toml"). Checked by tools/entries.py against log.cplus3.jsonl.gz and verify.json.
+schema = "cplus3-entry-1"
+number = 3
+title = "balatro-headless, add7 (judged-005)"
+table = "self-judged"
+status = "verified"
+status_note = "`verify` valid on the untouched game"
+
+[attempt]
+name = "judged-005"
+ran_by = "chud"
+submitted_by_network_authors = true
+ran_by_network_authors = true
+attempts_played = 5
+attempts_note = "5 when played; 6 since (a clean-room rerun of the same agent, 5,053 runs to 525, 2026-12-30/31, entry not yet filed)"
+judge_release = "cplus3-judge-v1.2"
+judge_commit = "8437844e1512d5e0f20d473d1c5032d590247b2d"
+game_build = "7d4896cbb715478c823bdaad99dbcfa8e4153f713c92d5407d05bb93a8c463ae"
+runs_limit = "none"
+restarts = 0
+
+[result]
+runs = 4935
+runs_to_525 = 4935
+boxes = 525
+sim_steps = 665164
+wall_hours = 6.809
+hardware = "Intel(R) Core(TM) Ultra 9 285H, 16 logical CPUs, 13.6 GB RAM (Linux 6.6.87.2-microsoft-standard-WSL2)"
+workers = 1
+attempts_on_machine = 1
+
+[agent]
+name = "balatro-headless add7 (train/agent_main.py)"
+link = "https://github.com/bapbapbapbap/balatro-headless"
+commit = "8437844e1512d5e0f20d473d1c5032d590247b2d"
+command = "python3 train/agent_main.py --weights ~/balatro-work/runs/v7xs-add7/best.pt --temp 0 --priced --challenge-weights c_jokerless_1=~/balatro-work/runs/v7xs-jokerless/best.pt"
+file = "none"            # started with flags; the config file came later (the reweight task)
+file_sha256 = "none"
+reference = "none"       # the older agent, turns in wall seconds: not a Networks-board version
+
+[[networks]]
+slot = "main"
+name = "add7"
+sha256 = "4c40e3dca85404a103752d263ab74a28e48756f13a4c4075c87912931af98cbd"
+public_sha256 = "5729e0a97c91ce6ea15054bf261937e914a108540d75be305b47e39784073464"
+public_evidence = "entry.md, section 6: the release file holds the same tensors (bit for bit), vocabulary and iteration as the checkpoint played"
+source = "https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005"
+license = "MIT"
+authors = "Jacob Hadjiyanis (balatro-headless), a student of AnteZero v0.2.0 (namecallfilter, MIT)"
+
+[[networks]]
+slot = "challenge:c_jokerless_1"
+name = "v7xs-jokerless"
+sha256 = "4486086295468f1a680350503e3623bb05debc4545a9913bd8edb19d1c42817f"
+public_sha256 = "c8cfc8326c102ad5bb075a5aa699ed3c6c44e02d27976bbe3c9b8d9fb1b74542"
+public_evidence = "entry.md, section 6: the release file holds the same tensors (bit for bit), vocabulary and iteration as the checkpoint played"
+source = "https://github.com/bapbapbapbap/balatro-headless/releases/tag/add7-judged-005"
+license = "MIT"
+authors = "Jacob Hadjiyanis (balatro-headless)"
+
+[files]
+log = "log.cplus3.jsonl.gz"
+log_sha256 = "9c316ac134a92ec405028fd9405ecb2029112e63a45c0cd16b6c9242e87a7a60"
+verify = "verify.json"

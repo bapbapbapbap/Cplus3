@@ -1,11 +1,20 @@
-# C+++ benchmark specification, v1.0
+# C+++ benchmark specification, v1.1
 
-**Frozen 2026-12-25.** These rules change only by a new version that states its reason. A fix to the judge's code is a new judge release
-([JUDGES.md](JUDGES.md)), not a new rule.
+**v1.1 adds the Networks board (section 7) and machine-readable entries with a generated leaderboard (section 8).** Written 2027-01-01; in force
+from the commit that merges it. Sections 1 to 6 are v1.0's, word for word: no rule changes, no table changes and no score changes, so every v1.0
+entry stands as it was. v1.0 was frozen 2026-12-25 ([doi:10.5281/zenodo.25642115](https://doi.org/10.5281/zenodo.25642115)). These rules change
+only by a new version that states its reason. A fix to the judge's code is a new judge release ([JUDGES.md](JUDGES.md)), not a new rule.
 
-Drafted 2026-12-24, revised and frozen 2026-12-25. The decisions of 2026-12-24 were made in chat (19:33 to 19:46). They are chud's, reviewed by Claude,
-unless marked "Claude's, reviewed by chud". Sections 3 to 5 were redesigned on 2026-12-25 around a judge that plays the attempt; that redesign is
-Claude's, from the prior-art search chud asked for, reviewed by chud. The 525 boxes and the score are chud's.
+**Why v1.1.** v1.0 ranks agents. A network alone can't enter: it doesn't choose decks, open locks or chase stickers, and the public Balatro networks
+are published as networks, not as C+++ agents. Under v1.0 such a network gets a C+++ score only inside someone's agent, as that agent's entry.
+SWE-bench met the same gap with a second board on which every model runs through one pinned agent (Bash Only, mini-SWE-agent); v1.1 copies it. The
+entry fields are made machine-readable at the same time, because a board of networks is only as good as the record of which files played: a 2026
+analysis had to rebuild scaffold and model by hand for SWE-bench's own leaderboard, which lacked such fields (arXiv 2609.17394, sec. 2). The
+decisions are Claude's, from the prior-art search chud asked for (2027-01-01), reviewed by chud; the board and its maintainer's role are chud's.
+
+Drafted 2026-12-24, revised and frozen 2026-12-25 as v1.0. The decisions of 2026-12-24 were made in chat (19:33 to 19:46). They are chud's, reviewed
+by Claude, unless marked "Claude's, reviewed by chud". Sections 3 to 5 were redesigned on 2026-12-25 around a judge that plays the attempt; that
+redesign is Claude's, from the prior-art search chud asked for, reviewed by chud. The 525 boxes and the score are chud's.
 
 ## 1. The task
 
@@ -137,3 +146,72 @@ runs it.
 ## 6. Rules for both repositories
 
 There are no game files in either repository. The code is MIT licensed. Nothing public contains usernames, host names or local paths.
+
+## 7. The Networks board (added in v1.1)
+
+**Claude's, from the prior-art search chud asked for (2027-01-01), reviewed by chud.** Prior art: SWE-bench's Bash Only board (one pinned agent,
+one configuration for every model), HELM (the maintainers ran models nobody submitted), fishtest (every network named by its hash).
+
+- **What it measures.** One public network, or one set of networks, played by the **reference agent**, everything else fixed. The board prints, above
+  its rows: **"A score measures a network in this agent, not at its best."** The agent's fitted numbers came from one network's play, and a network
+  in code built around another is not at its best (chess engine testers say the same of a new net in an old engine).
+- **The reference agent, by version.** A reference version is a balatro-headless tag `cplus3-ref-vN`, its commit and one judge release, listed in
+  [REFERENCE.md](REFERENCE.md) and [`references.toml`](references.toml). The agent at that commit is configured by one file, `agents/<name>.toml`,
+  which names each slot's network by path and SHA-256 and holds every setting. A Networks-board attempt changes only the networks that file names.
+  Its format, `cplus3-agent-1`, is fixed here so that "only the networks" can be checked: `format = "cplus3-agent-1"`, a `[settings]` table holding
+  every setting, and one `[[network]]` table per slot with `slot`, `kind` (how the file is loaded), `path` and `sha256`. Two configs differ only in
+  their networks when they are equal with their `[[network]]` tables removed.
+  - Any other change to the agent (code, settings, the order, its turns, `prices.json`) makes a new version.
+  - Rows are compared only within one version. A network is run again on a new version before it is compared there.
+  - Another commit counts as the version only if REFERENCE.md lists it as playing the same moves, with the check that shows it.
+  - v1 is judged-006's agent (balatro-headless 0fb9266, the order's turns counted in games) with a loader for other networks' checkpoints, the
+    config file, the agent's name in the log header and its network files on the command line (below) added, and nothing that chooses
+    a move changed; judge release `cplus3-judge-v1.2`.
+- **No refit.** The agent's fitted numbers stay as the version fixed them for every row, as SWE-bench uses one configuration for every model. An
+  agent refit to a network (its turns or prices measured again on that network's play) is a different agent, so it enters the Agents board
+  (sections 2 to 5).
+- **Only the reference agent.** Networks enter this board only inside a listed reference version. Anyone's own agent enters sections 2 to 5.
+- **An entry is its networks:** one per slot the agent has: `main`, `challenge:<challenge id>` (for example `challenge:c_jokerless_1`), `finish`.
+  Each is named by the SHA-256 of the file played, with its source link, its authors and its license.
+- **Only openly licensed networks.** A network's license must be an SPDX identifier that the OSI approves or the Open Definition lists as conformant
+  (MIT, Apache-2.0, BSD-3-Clause, CC-BY-4.0, CC0-1.0 and the like). A network with no license, or one that forbids use or changes (NC, ND, custom
+  terms), isn't listed. Reason: the board publishes a reproducible measurement of a file anyone may run; an unlicensed file can't be rerun openly.
+- **Who runs it.** The maintainer, or anyone, through the version's judge release, from a fresh profile, with run limit "none". The entry says who
+  ran it, and "not submitted by the network's authors" unless they submitted it. **Every attempt started for the board is filed**, a stopped one
+  included; a network's row is its earliest filed attempt on that version that no judge fault voided. Later attempts are listed under it. Reason:
+  SUBMIT's rule for reruns, "they don't pick it from several".
+- **The agent names itself in the log.** It sends, and the judge writes as sent (no change to the judge): `agent.link`, its code at its commit,
+  `https://github.com/bapbapbapbap/balatro-headless/tree/<40-hex commit>`; and `agent.name`, ending in `sha256:<64-hex>` of its config file. The
+  entry folder holds that config file as `agent.toml`, and the agent refuses to start if a network file's SHA-256 differs from the config's. So the log
+  names the code and the config, the entry holds the config, and the config names every network by hash, as fishtest puts a net's hash in its name.
+  The agent also takes each network file on its command line (`--network <file>`), because the judge shows the sandboxed agent only the files its
+  command names, and it refuses to start unless those are exactly the files its config names.
+  An attempt's config differs from its version's (`references/<version>.toml`) only in its slots' networks (each file's path, SHA-256 and kind).
+- **The score** is section 2's: runs to 525 in one attempt.
+- **Who may be ordered.** A row is ranked only when its `verify` is valid and **someone other than its networks' authors ran it.** The author of a
+  network has the stake in its row, as the entrant does in section 5, and could play many attempts and file one. A row the networks' authors ran is
+  listed, marked so, and not ordered; it is ordered once someone else runs it. The maintainer running a network he didn't write is ordered: every
+  attempt he starts is filed (below), the log and config are public, and anyone can run it again.
+- **What the board orders.** Each version lists the reference network's own finished attempts and the code each ran ([`references.toml`](references.toml),
+  `spread`). The board prints that spread beside the rows. One attempt is one draw: rows whose runs fall inside the spread (from its fewest runs to its
+  most) aren't ordered against each other or against the reference network. Rows outside it are ordered by runs, and the spread holds one rank of
+  its own between them: rows below it rank first, the spread next, rows above it after.
+- **No removal on request.** A row is a reproducible measurement of a public, licensed file, and a board that deletes on request can be gamed by
+  pulling bad scores. A network's authors may add `statement.md` to the row's entry folder (linked from the row), or enter their own agent with their
+  network in sections 2 to 5.
+- **Where it sits.** The board is a view of [entries/](entries/), as SWE-bench's Bash Only is a view of its Verified board: an entry whose agent is a
+  listed reference version appears on it, and also in its table of section 5 (self-judged when the agent's author ran it, ranked when someone else
+  did).
+
+## 8. Entries and the leaderboard (added in v1.1)
+
+- **Every entry folder holds `entry.toml`**: the machine-readable fields in the layout of [SUBMIT.md](SUBMIT.md), "entry.toml" (schema
+  `cplus3-entry-1`). `entry.md` stays the human account. The log and `verify.json` stay as in section 4.
+- **A field the log or `verify.json` states must equal it.** `tools/entries.py check` refuses an entry whose fields disagree with its own log header or
+  `verify.json`, whose `verify.json` carries another log's header, or whose judge release isn't listed in [judges.txt](judges.txt). On the Networks board it also refuses one whose agent commit isn't
+  its version's (or listed as playing the same moves), whose `agent.toml` isn't the file its log names by hash or differs from the version's config in
+  anything but the networks, whose `[[networks]]` aren't the ones `agent.toml` names, or whose network has no open license. It reads only the
+  repository, so anyone can run it offline, and it runs on every pull request.
+- **[LEADERBOARD.md](LEADERBOARD.md) is built from entries/** by `tools/entries.py build`, never edited by hand: the three tables of section 5, then the
+  Networks board by version. The pull request check fails if LEADERBOARD.md differs from what `build` writes. An entry's row changes only when its
+  folder does.
